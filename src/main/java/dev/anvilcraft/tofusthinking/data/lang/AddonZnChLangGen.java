@@ -301,6 +301,8 @@ public class AddonZnChLangGen extends LanguageProvider {
         add("config.jade.plugin_anvilcraft_tofus_thinking.auto_grindstone", "自动砂轮");
 
         add("anvilcraft_tofus_thinking.container.steel_barrel", "钢桶");
+        add("container.anvilcraft_tofus_thinking.deeper_ender_chest", "深层末影箱");
+        add("container.anvilcraft_tofus_thinking.ender_charm.switch.hover", "还能点？");
 
         add("key.anvilcraft_tofus_thinking.open_ender_charm", "打开末影护符");
         add("key.categories.anvilcraft_tofus_thinking", "铁砧工艺：豆之思维");

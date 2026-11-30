@@ -6,6 +6,7 @@ import dev.anvilcraft.tofusthinking.init.item.AddonComponents;
 import dev.anvilcraft.tofusthinking.item.weapon.ammo.FluidEffects;
 import dev.anvilcraft.tofusthinking.util.ItemUtil;
 import dev.anvilcraft.tofusthinking.util.TooltipUtil;
+import dev.dubhe.anvilcraft.api.item.ICapacitorChargeable;
 import dev.dubhe.anvilcraft.item.property.component.StoredItem;
 import dev.dubhe.anvilcraft.util.UnitUtil;
 import net.minecraft.ChatFormatting;
@@ -42,7 +43,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
-public class SprayGun extends RightSpellItem{
+public class SprayGun extends RightSpellItem implements ICapacitorChargeable {
     public static final String SKILL_ID = "spray";
     public static final int MAX_ENERGY = 16000000;
     public SprayGun(Properties properties) {

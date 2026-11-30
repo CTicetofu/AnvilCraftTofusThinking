@@ -1,7 +1,8 @@
 package dev.anvilcraft.tofusthinking.item.curio;
 
-import dev.anvilcraft.tofusthinking.attachment.magic.CooldownManager;
+import dev.anvilcraft.tofusthinking.attachment.magic.DeeperEnderChest;
 import dev.anvilcraft.tofusthinking.client.ClientCooldownCache;
+import dev.anvilcraft.tofusthinking.init.AddonMenuTypes;
 import dev.anvilcraft.tofusthinking.network.toServer.OpenEnderCharmPacket;
 import dev.anvilcraft.tofusthinking.util.TooltipUtil;
 import net.minecraft.ChatFormatting;
@@ -12,7 +13,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.monster.EnderMan;
@@ -49,10 +49,17 @@ public class EnderCharm extends CurioBaseItem{
         return false;
     }
 
+    public static void open(ServerPlayer player, boolean inner){
+        if(player.containerMenu instanceof ChestMenu){player.closeContainer();}
+        if(inner){
+            DeeperEnderChest.open(player);
+        } else {
+            EnderCharm.openEnderChest(player);
+        }
+    }
+
     public static void openEnderChest(ServerPlayer player){
-        CooldownManager.addCooldown(player, SKILL, 10);
-        if(player.containerMenu instanceof ChestMenu menu && menu.getContainer() == player.getEnderChestInventory()){return;}
-        player.openMenu(new SimpleMenuProvider((containerId, inventory, thePlayer) -> ChestMenu.threeRows(containerId, inventory, player.getEnderChestInventory()), TITLE));
+        AddonMenuTypes.ENDER_CHARM_ENDER_CHEST.open(player, TITLE);
     }
 
     public static void wantOpen(Player player){

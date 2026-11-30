@@ -30,6 +30,8 @@
   "commands.anvilcraft_tofus_thinking.state.clear.success.single": "已移除%s的所有状态",
   "config.jade.plugin_anvilcraft_tofus_thinking.auto_grindstone": "自动砂轮",
   "config.jade.plugin_anvilcraft_tofus_thinking.states": "状态",
+  "container.anvilcraft_tofus_thinking.deeper_ender_chest": "深层末影箱",
+  "container.anvilcraft_tofus_thinking.ender_charm.switch.hover": "还能点？",
   "death.attack.tofusThinking.bounce_wither_skull": "%s 被 %s 发射的弹射凋灵骷髅头击杀",
   "death.attack.tofusThinking.character": "%s 无法解算 %s 的题目",
   "death.attack.tofusThinking.counter": "%s 过于冲动的攻击了 %s",

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import dev.anvilcraft.tofusthinking.AnvilCraftTofusThinking;
 import dev.anvilcraft.tofusthinking.api.magicSpell.CooldownInstance;
 import dev.anvilcraft.tofusthinking.api.state.StateInstance;
+import dev.anvilcraft.tofusthinking.attachment.magic.DeeperEnderChest;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,6 +25,13 @@ public class AddonAttachments {
             ATTACHMENTS.register("cooldowns", () ->
                     AttachmentType.builder((Supplier<Map<String, CooldownInstance>>) HashMap::new)
                             .serialize(Codec.unboundedMap(Codec.STRING, CooldownInstance.CODEC).fieldOf("cooldowns").codec())
+                            .copyOnDeath()
+                            .build());
+
+    public static final Supplier<AttachmentType<DeeperEnderChest>> DEEPER_ENDER_CHEST =
+            ATTACHMENTS.register("deeper_ender_chest", () ->
+                    AttachmentType.builder(DeeperEnderChest::new)
+                            .serialize(DeeperEnderChest.CODEC)
                             .copyOnDeath()
                             .build());
 

@@ -306,6 +306,8 @@ public class AddonEnUsLangGen extends LanguageProvider {
         add("config.jade.plugin_anvilcraft_tofus_thinking.auto_grindstone", "Auto Grindstone");
 
         add("anvilcraft_tofus_thinking.container.steel_barrel", "Steel Barrel");
+        add("container.anvilcraft_tofus_thinking.deeper_ender_chest", "Deeper Ender Chest");
+        add("container.anvilcraft_tofus_thinking.ender_charm.switch.hover", "It can be clicked?");
 
         add("key.anvilcraft_tofus_thinking.open_ender_charm", "Open Ender Charm");
         add("key.categories.anvilcraft_tofus_thinking", "AnvilCraft: Tofu's Thinking");

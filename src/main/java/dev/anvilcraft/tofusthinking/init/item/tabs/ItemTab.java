@@ -22,6 +22,7 @@ public class ItemTab extends BaseCreativeTab{
         this.acceptEnchant(AddonItems.ROYAL_STEEL_HAMMER,new EnchantmentKeyInstance(Enchantments.EFFICIENCY,3),new EnchantmentKeyInstance(Enchantments.BREACH,4));
         this.acceptEnchant(AddonItems.LIGHTNING_HAMMER,new EnchantmentKeyInstance(Enchantments.EFFICIENCY,3),new EnchantmentKeyInstance(Enchantments.BREACH,4));
         this.accept(AddonItems.TINTED_SWORD);
+        this.accept(AddonItems.BOUNCE_BOOTS);
         this.accept(AddonItems.STAR_OF_THE_SEA);
         this.accept(AddonItems.POTION_JAR);
         this.accept(AddonItems.CONDUIT_STAFF);
@@ -36,6 +37,8 @@ public class ItemTab extends BaseCreativeTab{
         this.acceptFullEnergy(AddonItems.BOOK_OF_ENCHANTMENT);
         this.accept(AddonItems.ELECTROMAGNETIC_CROSSBOW);
         this.acceptFullEnergy(AddonItems.ELECTROMAGNETIC_CROSSBOW);
+        this.accept(AddonItems.SPRAY_GUN);
+        this.acceptFullEnergy(AddonItems.SPRAY_GUN);
         this.accept(AddonBlocks.ORIGINAL_CONDUIT.asItem());
         this.accept(AddonBlocks.OVERLOAD_GENERATOR.asItem());
         this.accept(AddonBlocks.STABLE_PRISMARINE_BRICKS.asItem());

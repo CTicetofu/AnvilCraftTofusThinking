@@ -1,6 +1,7 @@
 package dev.anvilcraft.tofusthinking.event;
 
 import dev.anvilcraft.tofusthinking.attachment.magic.CooldownManager;
+import dev.anvilcraft.tofusthinking.attachment.magic.DeeperEnderChest;
 import dev.anvilcraft.tofusthinking.attachment.state.StateManager;
 import dev.anvilcraft.tofusthinking.entity.ExtraDamageSource;
 import dev.anvilcraft.tofusthinking.entity.projectile.GemMissile;
@@ -206,7 +207,14 @@ public class LivingEventHandler {
         Player player = event.getEntity();
         if(player.isAlive()){
             int index = 1000;
-            for (ItemStack stack:player.getEnderChestInventory().getItems()){
+            for (ItemStack stack : player.getEnderChestInventory().getItems()){
+                if(stack.getItem() instanceof OnEnderChestInventoryTick tick){
+                    tick.inventoryTick(stack, player.level(), player, index);
+                }
+                index++;
+            }
+            if(player.level().isClientSide){return;}
+            for(ItemStack stack : DeeperEnderChest.get(player).getItems()){
                 if(stack.getItem() instanceof OnEnderChestInventoryTick tick){
                     tick.inventoryTick(stack, player.level(), player, index);
                 }

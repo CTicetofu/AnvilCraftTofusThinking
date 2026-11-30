@@ -207,11 +207,12 @@ public class AddonItemRecipeLoader {
 
     public static <T extends Item> void enderCharm(DataGenContext<Item, T> ctx, RegistrumRecipeProvider provider){
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
-                .pattern("B")
-                .pattern("A")
-                .pattern("B")
+                .pattern(" B ")
+                .pattern("CAC")
+                .pattern(" B ")
                 .define('A', Items.ENDER_CHEST)
                 .define('B', ModItems.HARDENED_RESIN)
+                .define('C', Tags.Items.BARRELS)
                 .unlockedBy(TofusThinkingDatagen.hasItem(Items.ENDER_CHEST), RegistrumRecipeProvider.has(Items.ENDER_CHEST))
                 .save(provider);
     }

@@ -7,12 +7,15 @@
     },
     "B": {
       "item": "anvilcraft:hardened_resin"
+    },
+    "C": {
+      "tag": "c:barrels"
     }
   },
   "pattern": [
-    "B",
-    "A",
-    "B"
+    " B ",
+    "CAC",
+    " B "
   ],
   "result": {
     "count": 1,

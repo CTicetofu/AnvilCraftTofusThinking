@@ -2,6 +2,7 @@ package dev.anvilcraft.tofusthinking.network.toServer;
 
 import dev.anvilcraft.tofusthinking.AnvilCraftTofusThinking;
 import dev.anvilcraft.tofusthinking.attachment.magic.CooldownManager;
+import dev.anvilcraft.tofusthinking.attachment.magic.DeeperEnderChest;
 import dev.anvilcraft.tofusthinking.init.item.AddonItems;
 import dev.anvilcraft.tofusthinking.item.curio.EnderCharm;
 import dev.dubhe.anvilcraft.inventory.PocketInventory;
@@ -9,6 +10,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -28,12 +30,24 @@ public class OpenEnderCharmPacket implements CustomPacketPayload {
     public static void handler(OpenEnderCharmPacket packet, IPayloadContext context){
         context.enqueueWork(() -> {
             if(context.player() instanceof ServerPlayer player && !CooldownManager.isOnCooldown(player, EnderCharm.SKILL)){
-                if(player.getInventory().contains(PREDICATE) || PocketInventory.get(player).hasAnyMatching(PREDICATE) || player.getEnderChestInventory().hasAnyMatching(PREDICATE) || AddonItems.ENDER_CHARM.get().isEquippedBy(player)){
-                    EnderCharm.openEnderChest(player);
+                CooldownManager.addCooldown(player, EnderCharm.SKILL, 5);
+                boolean inDeep = DeeperEnderChest.get(player).hasAnyMatching(PREDICATE);
+                if(inDeep){
+                    boolean inInner = player.containerMenu instanceof ChestMenu menu && menu.getContainer() == DeeperEnderChest.get(player);
+                    EnderCharm.open(player, !inInner);
+                } else {
+                    if(player.getInventory().contains(PREDICATE) || PocketInventory.get(player).hasAnyMatching(PREDICATE) || player.getEnderChestInventory().hasAnyMatching(PREDICATE) || AddonItems.ENDER_CHARM.get().isEquippedBy(player)){
+                        boolean inOutside = player.containerMenu instanceof ChestMenu menu && menu.getContainer() == player.getEnderChestInventory();
+                        EnderCharm.open(player, inOutside);
+                    }
                 }
+
             }
         });
     }
+
+
+
     @Override
     public @NonNull Type<? extends CustomPacketPayload> type() {
         return TYPE;

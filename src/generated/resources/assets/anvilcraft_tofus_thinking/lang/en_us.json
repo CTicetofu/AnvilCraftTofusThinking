@@ -31,6 +31,8 @@
   "commands.anvilcraft_tofus_thinking.state.clear.success.single": "Removed every state from %s",
   "config.jade.plugin_anvilcraft_tofus_thinking.auto_grindstone": "Auto Grindstone",
   "config.jade.plugin_anvilcraft_tofus_thinking.states": "States",
+  "container.anvilcraft_tofus_thinking.deeper_ender_chest": "Deeper Ender Chest",
+  "container.anvilcraft_tofus_thinking.ender_charm.switch.hover": "It can be clicked?",
   "death.attack.tofusThinking.bounce_wither_skull": "%s was killed by the wither skull %s had launch",
   "death.attack.tofusThinking.character": "%s can't understand what %s say",
   "death.attack.tofusThinking.counter": "%s impulsively attacked %s",
