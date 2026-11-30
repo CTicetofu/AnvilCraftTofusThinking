@@ -20,12 +20,14 @@ public class ItemCustomRenderedModels {
     public static final ResourceLocation ELECTROMAGNETIC_CROSSBOW = AnvilCraftTofusThinking.of("electromagnetic_crossbow");
     public static final ResourceLocation MUSHROOM_COW_IN_JAR = AnvilCraftTofusThinking.of("mushroom_cow_in_jar");
     public static final ResourceLocation POTION_JAT = AnvilCraftTofusThinking.of("potion_jar");
+    public static final ResourceLocation SPRAY_GUN = AnvilCraftTofusThinking.of("spray_gun");
     @SubscribeEvent
     public static void onModelBake(ModelEvent.ModifyBakingResult event) {
         Map<ModelResourceLocation, BakedModel> modelRegistry = event.getModels();
         swapModels(modelRegistry, ModelResourceLocation.inventory(ELECTROMAGNETIC_CROSSBOW));
         swapModels(modelRegistry, ModelResourceLocation.inventory(MUSHROOM_COW_IN_JAR));
         swapModels(modelRegistry, ModelResourceLocation.inventory(POTION_JAT));
+        swapModels(modelRegistry, ModelResourceLocation.inventory(SPRAY_GUN));
     }
     public static void swapModels(Map<ModelResourceLocation, BakedModel> modelRegistry, ModelResourceLocation modelLocation) {
         BakedModel model = modelRegistry.get(modelLocation);

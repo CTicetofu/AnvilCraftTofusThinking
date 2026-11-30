@@ -32,6 +32,10 @@ public class AddonComponents {
             "progress",
             it -> it.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT)
     );
+    public static final DataComponentType<Integer> MAX_JUMP = register(
+            "max_jump",
+            it -> it.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT)
+    );
     public static final DataComponentType<Integer> EFFECT_TICK = register(
             "effect_tick",
             it -> it.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT)
@@ -90,6 +94,10 @@ public class AddonComponents {
     );
     public static final DataComponentType<StoredItem> DISPLAY_ANOTHER_ITEM = register(
             "display_another_item",
+            b -> b.persistent(StoredItem.CODEC).networkSynchronized(StoredItem.STREAM_CODEC)
+    );
+    public static final DataComponentType<StoredItem> INSIDE_ITEM = register(
+            "inside_item",
             b -> b.persistent(StoredItem.CODEC).networkSynchronized(StoredItem.STREAM_CODEC)
     );
     public static final DataComponentType<Integer> LEFT_COUNT = register(

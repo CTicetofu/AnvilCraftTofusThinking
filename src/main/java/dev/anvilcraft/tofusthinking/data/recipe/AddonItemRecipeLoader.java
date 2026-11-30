@@ -5,6 +5,7 @@ import dev.anvilcraft.lib.v2.registrum.providers.RegistrumRecipeProvider;
 import dev.anvilcraft.tofusthinking.AnvilCraftTofusThinking;
 import dev.anvilcraft.tofusthinking.data.TofusThinkingDatagen;
 import dev.anvilcraft.tofusthinking.init.block.AddonBlocks;
+import dev.anvilcraft.tofusthinking.init.item.AddonComponents;
 import dev.anvilcraft.tofusthinking.init.item.AddonItems;
 import dev.anvilcraft.tofusthinking.util.DataClass.EnchantmentKeyInstance;
 import dev.dubhe.anvilcraft.init.block.ModBlocks;
@@ -239,6 +240,32 @@ public class AddonItemRecipeLoader {
                 .save(provider);
     }
 
+    public static <T extends Item> void bounceBoots(DataGenContext<Item, T> ctx, RegistrumRecipeProvider provider){
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                .pattern(" D ")
+                .pattern("CAC")
+                .pattern("B B")
+                .define('A', ModItems.BUFFER_BOOTS)
+                .define('B', ModItemTags.STORAGE_BLOCKS_RESIN)
+                .define('C', Items.PISTON)
+                .define('D', ModItems.CAPACITOR_EMPTY)
+                .unlockedBy(TofusThinkingDatagen.hasItem(ModItems.BUFFER_BOOTS), RegistrumRecipeProvider.has(ModItems.BUFFER_BOOTS))
+                .save(provider);
+    }
+
+    public static <T extends Item> void sprayGun(DataGenContext<Item, T> ctx, RegistrumRecipeProvider provider){
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                .pattern("  A")
+                .pattern("BCD")
+                .pattern(" DA")
+                .define('A', ModItems.CAPACITOR_EMPTY)
+                .define('B', Tags.Items.GLASS_BLOCKS)
+                .define('C', ModBlocks.PUMP)
+                .define('D', ModItems.PIPE)
+                .unlockedBy(TofusThinkingDatagen.hasItem(ModBlocks.PUMP), RegistrumRecipeProvider.has(ModBlocks.PUMP))
+                .save(provider);
+    }
+
     public static <T extends Item> void sonicBoomStaff(DataGenContext<Item, T> ctx, RegistrumRecipeProvider provider){
         SmithingTransformRecipeBuilder.smithing(
                         Ingredient.of(ModItems.CAPACITOR_EMPTY),
@@ -248,6 +275,15 @@ public class AddonItemRecipeLoader {
                 )
                 .unlocks(TofusThinkingDatagen.hasItem(Items.SCULK_SHRIEKER), TofusThinkingDatagen.has(Items.SCULK_SHRIEKER))
                 .save(provider, AnvilCraftTofusThinking.of("smithing/sonic_boom_staff"));
+    }
+
+    public static ItemStack fullEnergy(ItemLike like){
+        ItemStack stack = like.asItem().getDefaultInstance();
+        int max = stack.getOrDefault(AddonComponents.MAX_ENERGY, 0);
+        if(max > 0){
+            stack.set(AddonComponents.STORED_ENERGY, max);
+        }
+        return stack;
     }
 
     public static ItemStack enchant(ItemLike item, HolderLookup.Provider registries, EnchantmentKeyInstance... instances){

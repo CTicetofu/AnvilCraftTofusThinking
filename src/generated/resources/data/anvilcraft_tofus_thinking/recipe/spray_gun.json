@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "anvilcraft:empty_capacitor"
+    },
+    "B": {
+      "tag": "c:glass_blocks"
+    },
+    "C": {
+      "item": "anvilcraft:pump"
+    },
+    "D": {
+      "item": "anvilcraft:pipe"
+    }
+  },
+  "pattern": [
+    "  A",
+    "BCD",
+    " DA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "anvilcraft_tofus_thinking:spray_gun"
+  }
+}

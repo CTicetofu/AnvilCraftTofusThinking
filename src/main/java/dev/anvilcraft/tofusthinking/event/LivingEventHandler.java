@@ -1,6 +1,7 @@
 package dev.anvilcraft.tofusthinking.event;
 
 import dev.anvilcraft.tofusthinking.attachment.magic.CooldownManager;
+import dev.anvilcraft.tofusthinking.attachment.state.StateManager;
 import dev.anvilcraft.tofusthinking.entity.ExtraDamageSource;
 import dev.anvilcraft.tofusthinking.entity.projectile.GemMissile;
 import dev.anvilcraft.tofusthinking.entity.projectile.Meteor;
@@ -10,10 +11,12 @@ import dev.anvilcraft.tofusthinking.init.entity.AddonDamageTypeTags;
 import dev.anvilcraft.tofusthinking.init.entity.AddonDamageTypes;
 import dev.anvilcraft.tofusthinking.init.item.AddonComponents;
 import dev.anvilcraft.tofusthinking.init.item.AddonItems;
+import dev.anvilcraft.tofusthinking.init.state.AddonStates;
 import dev.anvilcraft.tofusthinking.item.OnEnderChestInventoryTick;
 import dev.anvilcraft.tofusthinking.item.weapon.OriginalConduitStaff;
 import dev.anvilcraft.tofusthinking.item.weapon.StarOfTheSea;
 import dev.anvilcraft.tofusthinking.mobEffect.NotApplyEffect;
+import dev.anvilcraft.tofusthinking.api.state.StateInstance;
 import dev.dubhe.anvilcraft.init.enchantment.ModEnchantments;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -61,6 +64,13 @@ public class LivingEventHandler {
         if(source != null){
             if(source.is(AddonDamageTypeTags.REWIND)){event.setCanceled(true);}
         }
+        StateInstance vitality = StateManager.getState(entity, AddonStates.VITALITY.id());
+        if(vitality != null){
+            if(vitality.getDuration() > 60 * 20){
+                StateManager.addState(entity, new StateInstance(AddonStates.VITALITY, vitality.getAmplifier(), 80 * 20, vitality.isVisible()));
+            }
+            event.setAmount(event.getAmount() * 2);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -102,8 +112,24 @@ public class LivingEventHandler {
     public static void onEntityInvulnerability(EntityInvulnerabilityCheckEvent event){
         Entity entity = event.getEntity();
         DamageSource source = event.getSource();
+        if(entity instanceof LivingEntity target){
+            if(target.getItemBySlot(EquipmentSlot.FEET).is(AddonItems.BOUNCE_BOOTS) && source.is(DamageTypeTags.IS_FALL)){
+                event.setInvulnerable(true);
+            }
+            if(source.is(DamageTypeTags.IS_FIRE) && StateManager.hasState(target, AddonStates.OIL.id())){
+                event.setInvulnerable(false);
+            }
+        }
         if(entity instanceof ItemEntity item){
             if(!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && item.getItem().has(AddonComponents.IMMORTAL)){event.setInvulnerable(true);}
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onLivingFall(LivingFallEvent event){
+        LivingEntity entity = event.getEntity();
+        if(entity.getItemBySlot(EquipmentSlot.FEET).is(AddonItems.BOUNCE_BOOTS)){
+            event.setDistance(0);
         }
     }
 
@@ -194,6 +220,10 @@ public class LivingEventHandler {
         DamageSource source = event.getSource();
         LivingEntity target = event.getEntity();
         Entity direct = source.getDirectEntity();
+
+        if(source.is(AddonDamageTypeTags.FIRE_LIKE) && StateManager.hasState(target, AddonStates.OIL.id())){
+            event.setAmount(event.getAmount() * 2.0F);
+        }
         if(source.is(DamageTypeTags.IS_FIRE) || source.is(DamageTypeTags.IS_FREEZING)){
             if(target.hasEffect(AddonMobEffects.TEMPERATURE_TOLERANCE)){event.setCanceled(true);}
         }

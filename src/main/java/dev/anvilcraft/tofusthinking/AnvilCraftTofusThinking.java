@@ -8,7 +8,9 @@ import dev.anvilcraft.tofusthinking.data.TofusThinkingDatagen;
 import dev.anvilcraft.tofusthinking.init.AddonAttachments;
 import dev.anvilcraft.tofusthinking.init.AddonMenuTypes;
 import dev.anvilcraft.tofusthinking.init.AddonMobEffects;
+import dev.anvilcraft.tofusthinking.init.AddonDataSerializers;
 import dev.anvilcraft.tofusthinking.init.AddonNetworks;
+import dev.anvilcraft.tofusthinking.init.AddonParticleTypes;
 import dev.anvilcraft.tofusthinking.init.block.AddonBlockEntities;
 import dev.anvilcraft.tofusthinking.init.block.AddonBlocks;
 import dev.anvilcraft.tofusthinking.init.block.AddonFluids;
@@ -20,6 +22,7 @@ import dev.anvilcraft.tofusthinking.init.item.AddonItems;
 import dev.anvilcraft.tofusthinking.init.recipe.AddonRecipeInits;
 import dev.anvilcraft.tofusthinking.init.recipe.AddonRecipeTypes;
 import dev.anvilcraft.tofusthinking.init.storage.AddonStorageTypes;
+import dev.anvilcraft.tofusthinking.command.AddonCommands;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Rarity;
@@ -64,12 +67,15 @@ public class AnvilCraftTofusThinking {
         AddonComponents.register(modEventBus);
         AddonRecipeTypes.register(modEventBus);
         AddonMobEffects.register(modEventBus);
+        AddonParticleTypes.register(modEventBus);
+        AddonDataSerializers.register(modEventBus);
 
         AddonAmulet.register(modEventBus);
         AddonStorageTypes.register(modEventBus);
         TofusThinkingDatagen.init();
 
         modEventBus.addListener(this::registerPayloads);
+        NeoForge.EVENT_BUS.addListener(AddonCommands::register);
         AddonRecipeInits.init(modEventBus);
     }
     private void registerPayloads(RegisterPayloadHandlersEvent event) {

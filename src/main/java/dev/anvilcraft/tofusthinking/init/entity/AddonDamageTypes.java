@@ -33,6 +33,8 @@ public class AddonDamageTypes {
             ResourceKey.create(Registries.DAMAGE_TYPE, AnvilCraftTofusThinking.of("gem_missile"));
     public static final ResourceKey<DamageType> CHARACTER =
             ResourceKey.create(Registries.DAMAGE_TYPE, AnvilCraftTofusThinking.of("character"));
+    public static final ResourceKey<DamageType> CRYSTALLIZATION =
+            ResourceKey.create(Registries.DAMAGE_TYPE, AnvilCraftTofusThinking.of("crystallization"));
     public static final ResourceKey<DamageType> NUGGET =
             ResourceKey.create(Registries.DAMAGE_TYPE, AnvilCraftTofusThinking.of("nugget"));
 
@@ -47,6 +49,7 @@ public class AddonDamageTypes {
         ctx.register(METEOR,new DamageType("tofusThinking.meteor", DamageScaling.NEVER,0.0F));
         ctx.register(GEM_MISSILE,new DamageType("tofusThinking.gem_missile", DamageScaling.NEVER,0.0F));
         ctx.register(CHARACTER,new DamageType("tofusThinking.character", DamageScaling.NEVER,0.0F));
+        ctx.register(CRYSTALLIZATION,new DamageType("tofusThinking.crystallization", DamageScaling.NEVER,0.0F));
         ctx.register(NUGGET,new DamageType("tofusThinking.nugget", DamageScaling.NEVER,0.0F));
     }
 
@@ -72,6 +75,10 @@ public class AddonDamageTypes {
 
     public static ExtraDamageSource character(Level level, Entity directEntity, Entity causingEntity){
         return extraSource(CHARACTER,level,directEntity,causingEntity);
+    }
+
+    public static ExtraDamageSource crystallization(Level level, Entity directEntity, Entity causingEntity){
+        return extraSource(CRYSTALLIZATION,level,directEntity,causingEntity);
     }
 
     public static DamageSource nugget(Level level, Entity directEntity, Entity causingEntity){

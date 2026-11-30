@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "create:potion",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:potion",
+      "required": false
+    },
+    {
+      "id": "anvilcraft_pigeon_plus:potion",
+      "required": false
+    }
+  ]
+}

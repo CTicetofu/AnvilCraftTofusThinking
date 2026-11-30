@@ -26,6 +26,9 @@ public class AddonDamageTypeTagLoader {
         provider.addTag(AddonDamageTypeTags.SONIC_BOOM)
                 .add(DamageTypes.SONIC_BOOM);
 
+        provider.addTag(AddonDamageTypeTags.FIRE_LIKE)
+                .addTag(DamageTypeTags.IS_FIRE);
+
         provider.addTag(DamageTypeTags.BYPASSES_ARMOR)
                 .addOptional(AddonDamageTypes.REWIND.location())
                 .addOptional(AddonDamageTypes.REWIND_ATTACK.location())
@@ -34,6 +37,7 @@ public class AddonDamageTypeTagLoader {
                 .addOptional(AddonDamageTypes.BOUNCE_WITHER_SKULL.location())
                 .addOptional(AddonDamageTypes.METEOR.location())
                 .addOptional(AddonDamageTypes.GEM_MISSILE.location())
+                .addOptional(AddonDamageTypes.CRYSTALLIZATION.location())
                 .addOptional(AddonDamageTypes.CHARACTER.location());
 
         provider.addTag(DamageTypeTags.BYPASSES_WOLF_ARMOR)
@@ -44,6 +48,7 @@ public class AddonDamageTypeTagLoader {
                 .addOptional(AddonDamageTypes.BOUNCE_WITHER_SKULL.location())
                 .addOptional(AddonDamageTypes.METEOR.location())
                 .addOptional(AddonDamageTypes.GEM_MISSILE.location())
+                .addOptional(AddonDamageTypes.CRYSTALLIZATION.location())
                 .addOptional(AddonDamageTypes.CHARACTER.location());
 
         provider.addTag(DamageTypeTags.BYPASSES_ENCHANTMENTS)
@@ -57,6 +62,9 @@ public class AddonDamageTypeTagLoader {
         provider.addTag(DamageTypeTags.BYPASSES_RESISTANCE)
                 .addOptional(AddonDamageTypes.EX_REWIND.location());
 
+        provider.addTag(DamageTypeTags.BYPASSES_COOLDOWN)
+                .addOptional(AddonDamageTypes.CRYSTALLIZATION.location());
+
         provider.addTag(DamageTypeTags.BYPASSES_INVULNERABILITY)
                 .addOptional(AddonDamageTypes.EX_REWIND.location());
 
@@ -64,11 +72,13 @@ public class AddonDamageTypeTagLoader {
                 .addOptional(AddonDamageTypes.NUGGET.location());
 
         provider.addTag(DamageTypeTags.NO_KNOCKBACK)
-                .addOptional(AddonDamageTypes.CHARACTER.location());
+                .addOptional(AddonDamageTypes.CHARACTER.location())
+                .addOptional(AddonDamageTypes.CRYSTALLIZATION.location());
 
         provider.addTag(Tags.DamageTypes.IS_MAGIC)
                 .addOptional(AddonDamageTypes.METEOR.location())
                 .addOptional(AddonDamageTypes.GEM_MISSILE.location())
+                .addOptional(AddonDamageTypes.CRYSTALLIZATION.location())
                 .addOptional(AddonDamageTypes.CHARACTER.location());
 
         provider.addTag(Tags.DamageTypes.IS_TECHNICAL)

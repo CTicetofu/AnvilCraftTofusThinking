@@ -6,6 +6,7 @@ import dev.anvilcraft.tofusthinking.init.block.AddonBlocks;
 import dev.anvilcraft.tofusthinking.init.entity.AddonEntities;
 import dev.anvilcraft.tofusthinking.init.item.AddonItemGroups;
 import dev.anvilcraft.tofusthinking.init.item.AddonItems;
+import dev.anvilcraft.tofusthinking.init.state.AddonStates;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
@@ -46,6 +47,8 @@ public class AddonZnChLangGen extends LanguageProvider {
         add(AddonItems.ENDER_CHARM.asItem(),"末影护符");
         add(AddonItems.POCKET_POCKET.asItem(),"口袋口袋");
         add(AddonItems.POTION_JAR.asItem(),"药水罐");
+        add(AddonItems.BOUNCE_BOOTS.asItem(),"弹跳靴");
+        add(AddonItems.SPRAY_GUN.asItem(),"喷枪");
     }
     private void blockName(){
         add(AddonBlocks.STABLE_PRISMARINE_BRICKS.get(),"坚固海晶石砖");
@@ -111,6 +114,7 @@ public class AddonZnChLangGen extends LanguageProvider {
                 """);
         add("tooltip.anvilcraft_tofus_thinking.right_switch_in_inventory","在GUI界面右键以改变是否为 %s");
         add("tooltip.anvilcraft_tofus_thinking.auto_hunting_mode","自动攻击模式");
+        add("tooltip.anvilcraft_tofus_thinking.high_jump_mode","高跳模式");
         add("tooltip.anvilcraft_tofus_thinking.auto_drink_mode","自动饮用模式");
         add("tooltip.anvilcraft_tofus_thinking.destroy_item_explosion","破坏掉落物模式");
 
@@ -202,6 +206,21 @@ public class AddonZnChLangGen extends LanguageProvider {
 
         add("screen.anvilcraft_tofus_thinking.tooltip.crate.break_requires_shift", "这个钢桶装了太多物品，按住 Shift 破坏！");
 
+        add("tooltip.anvilcraft_tofus_thing.bounce_boots1", "免疫摔落伤害");
+        add("tooltip.anvilcraft_tofus_thing.bounce_boots2", "能量足够时可进行额外的两次跳跃");
+
+        add("tooltip.anvilcraft_tofus_thinking.spray_gun", "在GUI界面可取出或者放入流体容器");
+        add("tooltip.anvilcraft_tofus_thinking.spray_gun_consume", "射击消耗 %s");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_water", "熄灭目标火焰，如果目标对水过敏则造成伤害");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_lava", "点燃目标，并造成熔岩伤害");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_milk", "清除目标所有可被牛奶清除的效果");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_potion", "造成对应药水效果");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_oil", "造成涂油，翻倍受到的类火焰伤害");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_honey", "叠加造成活力，翻倍治疗效果");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_gem", "叠加造成晶化");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_none", "没有效果...");
+
+        add("tooltip.anvilcraft_tofus_thinking.and_more","至少还有 %s 种");
         add("tooltip.anvilcraft_tofus_thinking.need_energy","使用时消耗 %s");
         add("tooltip.anvilcraft_tofus_thinking.not_active","未激活");
         add("tooltip.anvilcraft_tofus_thinking.progress","进度: %s %%");
@@ -239,14 +258,18 @@ public class AddonZnChLangGen extends LanguageProvider {
         add(AddonMobEffects.DULL.get().getDescriptionId(),"呆滞");
         add(AddonMobEffects.COVER.get().getDescriptionId(),"遮蔽");
         add(AddonMobEffects.TEMPERATURE_TOLERANCE.get().getDescriptionId(),"温度耐受");
+        add(AddonStates.OIL.getDescriptionId(),"涂油");
+        add(AddonStates.VITALITY.getDescriptionId(),"活力");
+        add(AddonStates.CRYSTALLIZATION.getDescriptionId(),"晶化");
 
         add("death.attack.tofusThinking.rewind","%s 从未诞生过");
         add("death.attack.tofusThinking.rewind_attack","%s 未能被 %s 证明存在");
         add("death.attack.tofusThinking.bounce_wither_skull","%s 被 %s 发射的弹射凋灵骷髅头击杀");
         add("death.attack.tofusThinking.counter","%s 过于冲动的攻击了 %s");
         add("death.attack.tofusThinking.meteor","%s 被 %s 的流星炸的粉碎");
-        add("death.attack.tofusThinking.gem_missile","%s 没看清 %s 的宝石");
-        add("death.attack.tofusThinking.character","%s 听不懂 %s 说的话");
+        add("death.attack.tofusThinking.gem_missile","%s 被 %s 的宝石砸晕了");
+        add("death.attack.tofusThinking.character","%s 无法解算 %s 的题目");
+        add("death.attack.tofusThinking.crystallization","%s 凝固为闪耀的宝石");
         add("death.attack.tofusThinking.nugget","%s 死于急性金属中毒，凶手是 %s");
 
         add(AddonItemGroups.ITEM_TAB_ID,"铁砧工艺: 豆之思维");
@@ -270,6 +293,12 @@ public class AddonZnChLangGen extends LanguageProvider {
 
         add("jei.anvilcraft_tofus_thinking.info.original_conuit","默认情况下，使用海洋之星吸收奇怪的凋灵的蓝色凋灵之首后将其注入普通的潮涌核心获取，原始状态的它难以精细控制而不太适合直接作为法杖材料。");
         add("jei.anvilcraft_tofus_thinking.info.charm_amulet","默认情况下，使用六个不同的护符经过铁砧冲压获得");
+
+        add("config.jade.plugin_anvilcraft_tofus_thinking.states", "状态");
+        add("commands.anvilcraft_tofus_thinking.state.clear.success.single", "已移除%s的所有状态");
+        add("commands.anvilcraft_tofus_thinking.state.clear.success.multiple", "已移除%s个对象的所有状态");
+        add("commands.anvilcraft_tofus_thinking.state.clear.failed", "对象没有可以移除的状态");
+        add("config.jade.plugin_anvilcraft_tofus_thinking.auto_grindstone", "自动砂轮");
 
         add("anvilcraft_tofus_thinking.container.steel_barrel", "钢桶");
 

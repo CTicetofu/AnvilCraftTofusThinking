@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "anvilcraft:buffer_boots"
+    },
+    "B": {
+      "tag": "c:storage_blocks/resin"
+    },
+    "C": {
+      "item": "minecraft:piston"
+    },
+    "D": {
+      "item": "anvilcraft:capacitor"
+    }
+  },
+  "pattern": [
+    " D ",
+    "CAC",
+    "B B"
+  ],
+  "result": {
+    "components": {
+      "anvilcraft_tofus_thinking:stored_energy": 8000000
+    },
+    "count": 1,
+    "id": "anvilcraft_tofus_thinking:bounce_boots"
+  }
+}

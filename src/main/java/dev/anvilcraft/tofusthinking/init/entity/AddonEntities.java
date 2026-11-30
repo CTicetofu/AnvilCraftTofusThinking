@@ -62,6 +62,12 @@ public class AddonEntities {
             .renderer(() -> ExplosionArrowRenderer::new)
             .register();
 
+    public static final EntityEntry<? extends FluidProjectile> FLUID_PROJECTILE = REGISTRUM
+            .<FluidProjectile>entity("fluid_projectile",FluidProjectile::new, MobCategory.MISC)
+            .properties(it -> it.sized(0.3F,0.3F).clientTrackingRange(10).updateInterval(4))
+            .renderer(() -> NoopRenderer::new)
+            .register();
+
     public static final EntityEntry<? extends FallingImitativeBlockEntity> FALLING_SPECTRAL_BLOCK = REGISTRUM
             .<FallingImitativeBlockEntity>entity("falling_imitative_block", FallingImitativeBlockEntity::new, MobCategory.MISC)
             .properties(builder -> builder.sized(0.98f, 0.98f))

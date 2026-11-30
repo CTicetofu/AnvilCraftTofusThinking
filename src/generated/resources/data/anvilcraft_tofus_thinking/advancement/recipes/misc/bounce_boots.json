@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_buffer_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "anvilcraft:buffer_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "anvilcraft_tofus_thinking:bounce_boots"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_buffer_boots"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "anvilcraft_tofus_thinking:bounce_boots"
+    ]
+  }
+}

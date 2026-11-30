@@ -1,7 +1,9 @@
 package dev.anvilcraft.tofusthinking.item.tool;
 
 import dev.anvilcraft.tofusthinking.init.item.AddonComponents;
+import dev.anvilcraft.tofusthinking.item.LeftClickAction;
 import dev.anvilcraft.tofusthinking.item.OnEnderChestInventoryTick;
+import dev.anvilcraft.tofusthinking.network.toServer.LeftClickPacket;
 import dev.anvilcraft.tofusthinking.util.ItemUtil;
 import dev.anvilcraft.tofusthinking.util.TooltipUtil;
 import net.minecraft.ChatFormatting;
@@ -35,7 +37,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.Objects;
 
-public class PotionJarItem extends Item implements OnEnderChestInventoryTick {
+public class PotionJarItem extends Item implements OnEnderChestInventoryTick, LeftClickAction {
     public static final int MAX_PROGRESS = 32000;
     public static final int SINGLE_CONSUME = 50;
     public PotionJarItem(Properties properties) {
@@ -235,6 +237,35 @@ public class PotionJarItem extends Item implements OnEnderChestInventoryTick {
             if(stack.getOrDefault(AddonComponents.PROGRESS, 0) <= 0){
                 stack.remove(DataComponents.POTION_CONTENTS);
             }
+        }
+    }
+
+    @Override
+    public void onClientClick(ItemStack stack, Player player) {
+        if(player.isShiftKeyDown() && !player.getCooldowns().isOnCooldown(this)){
+            LeftClickPacket.sendToServer();
+            player.swing(InteractionHand.MAIN_HAND);
+        }
+    }
+
+    @Override
+    public void onServerClick(ItemStack stack, Player player) {
+        int current = stack.getOrDefault(AddonComponents.PROGRESS, 0);
+        if(player.isShiftKeyDown() && !player.getCooldowns().isOnCooldown(this)){
+            if(current >= 0 && current <= MAX_PROGRESS - 250){
+                int count = 0;
+                for(ItemStack itemStack : player.getInventory().items){
+                    int rangeCount = tryFill(stack, itemStack);
+                    count += rangeCount;
+                    if(rangeCount > 0){
+                        itemStack.shrink(rangeCount);
+                    }
+                    int progress = stack.getOrDefault(AddonComponents.PROGRESS, 0);
+                    if(progress > MAX_PROGRESS - 250){break;}
+                }
+                if(count > 0){ItemUtil.giveEnoughItem(player,new ItemStack(Items.GLASS_BOTTLE), count);}
+            }
+            player.getCooldowns().addCooldown(this, 10);
         }
     }
 }

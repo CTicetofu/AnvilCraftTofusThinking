@@ -2,6 +2,7 @@ package dev.anvilcraft.tofusthinking.init;
 
 import dev.anvilcraft.tofusthinking.network.toClient.*;
 import dev.anvilcraft.tofusthinking.network.toServer.LeftClickPacket;
+import dev.anvilcraft.tofusthinking.network.toServer.MutiJumpPacket;
 import dev.anvilcraft.tofusthinking.network.toServer.OpenEnderCharmPacket;
 import dev.anvilcraft.tofusthinking.network.toServer.SimpleNumberUpdatePacket;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -38,6 +39,12 @@ public class AddonNetworks {
                 RespawnPacket.STREAM_CODEC,
                 RespawnPacket.HANDLER
         );
+
+        registrar.playToClient(
+                StateParticlePacket.TYPE,
+                StateParticlePacket.STREAM_CODEC,
+                StateParticlePacket.HANDLER
+        );
         registrar.playToServer(
                 SimpleNumberUpdatePacket.TYPE,
                 SimpleNumberUpdatePacket.STREAM_CODEC,
@@ -52,6 +59,11 @@ public class AddonNetworks {
                 OpenEnderCharmPacket.TYPE,
                 OpenEnderCharmPacket.STREAM_CODEC,
                 OpenEnderCharmPacket.HANDLER
+        );
+        registrar.playToServer(
+                MutiJumpPacket.TYPE,
+                MutiJumpPacket.STREAM_CODEC,
+                MutiJumpPacket.HANDLER
         );
     }
 }

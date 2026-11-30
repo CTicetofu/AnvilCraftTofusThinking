@@ -9,6 +9,7 @@ import dev.anvilcraft.tofusthinking.init.block.AddonBlocks;
 import dev.anvilcraft.tofusthinking.init.entity.AddonEntities;
 import dev.anvilcraft.tofusthinking.init.item.AddonItemGroups;
 import dev.anvilcraft.tofusthinking.init.item.AddonItems;
+import dev.anvilcraft.tofusthinking.init.state.AddonStates;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
@@ -49,6 +50,8 @@ public class AddonEnUsLangGen extends LanguageProvider {
         add(AddonItems.ENDER_CHARM.asItem(),"Ender Charm");
         add(AddonItems.POCKET_POCKET.asItem(),"Pocket Pocket");
         add(AddonItems.POTION_JAR.asItem(),"Potion Jar");
+        add(AddonItems.BOUNCE_BOOTS.asItem(),"Bounce Boots");
+        add(AddonItems.SPRAY_GUN.asItem(),"Spray Gun");
     }
     private void blockName(){
         add(AddonBlocks.STABLE_PRISMARINE_BRICKS.get(),"Stable Prismarine Bricks");
@@ -115,6 +118,7 @@ public class AddonEnUsLangGen extends LanguageProvider {
                 """);
         add("tooltip.anvilcraft_tofus_thinking.right_switch_in_inventory","Right-click in the GUI to toggle whether it is in %s");
         add("tooltip.anvilcraft_tofus_thinking.auto_hunting_mode","Auto Attack Mode");
+        add("tooltip.anvilcraft_tofus_thinking.high_jump_mode","High Jump Mode");
         add("tooltip.anvilcraft_tofus_thinking.auto_drink_mode","Auto Drink Mode");
         add("tooltip.anvilcraft_tofus_thinking.destroy_item_explosion","Destroy Item Mode");
 
@@ -204,6 +208,18 @@ public class AddonEnUsLangGen extends LanguageProvider {
         add("tooltip.anvilcraft_tofus_thinking.potion_jar3", "When the filling exceeds the maximum capacity");
         add("tooltip.anvilcraft_tofus_thinking.potion_jar4", "No longer consume for brewing single-effect potions that last for more than 30 seconds");
 
+        add("tooltip.anvilcraft_tofus_thinking.spray_gun", "In the GUI interface, fluid containers can be taken out or placed in");
+        add("tooltip.anvilcraft_tofus_thinking.spray_gun_consume", "Shot consume %s");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_water", "Extinguish the target's flames, causing damage if the target is sensitive to water");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_lava", "Ignites the target and deals Lava damage");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_milk", "Eliminate all effects on the target that can be removed by milk");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_potion", "Cause the potion effect");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_oil", "Causes oiling and doubles the received fire-like damage");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_honey", "Stacking creates vitality, doubling the healing effect");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_gem", "Stacking creates crystallization, doubling the healing effect");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_none", "No Effect...");
+
+        add("tooltip.anvilcraft_tofus_thinking.and_more","has %s more at least");
         add("tooltip.anvilcraft_tofus_thinking.need_energy","Consume %s when use");
         add("tooltip.anvilcraft_tofus_thinking.not_active","Not Active");
         add("tooltip.anvilcraft_tofus_thinking.progress","Progress: %s %%");
@@ -215,6 +231,9 @@ public class AddonEnUsLangGen extends LanguageProvider {
                 """);
 
         add("screen.anvilcraft_tofus_thinking.tooltip.crate.break_requires_shift", "This steel barrel is overloaded with items. Hold Shift to destroy it!");
+
+        add("tooltip.anvilcraft_tofus_thing.bounce_boots1", "Immune to fall");
+        add("tooltip.anvilcraft_tofus_thing.bounce_boots2", "Can Jump twice when has enough energy");
 
         add("tooltip.anvilcraft_tofus_thinking.over_heavy","Over Heavy: During an attack, the fall distance is increased by half");
         add("tooltip.anvilcraft_tofus_thinking.dense","Dense: Increases armor and protection performance by 10%");
@@ -244,6 +263,9 @@ public class AddonEnUsLangGen extends LanguageProvider {
         add(AddonMobEffects.DULL.get().getDescriptionId(),"Dull");
         add(AddonMobEffects.COVER.get().getDescriptionId(),"Cover");
         add(AddonMobEffects.TEMPERATURE_TOLERANCE.get().getDescriptionId(),"Temperature Tolerance");
+        add(AddonStates.OIL.getDescriptionId(),"Oil");
+        add(AddonStates.VITALITY.getDescriptionId(),"Vitality");
+        add(AddonStates.CRYSTALLIZATION.getDescriptionId(),"Crystallization");
 
         add("death.attack.tofusThinking.rewind","%s has never been born");
         add("death.attack.tofusThinking.rewind_attack","%s has not been proven to exist by %s");
@@ -252,6 +274,7 @@ public class AddonEnUsLangGen extends LanguageProvider {
         add("death.attack.tofusThinking.meteor","%s It was shattered by the meteor from %s explosion");
         add("death.attack.tofusThinking.gem_missile","%s didn't get a clear look to gem by %s");
         add("death.attack.tofusThinking.character","%s can't understand what %s say");
+        add("death.attack.tofusThinking.crystallization","%s become a shiny gem");
         add("death.attack.tofusThinking.nugget","%s die for acute metal poisoning,the murderer is %s");
 
         add(AddonItemGroups.ITEM_TAB_ID,"AnvilCraft: Tofu's Thinking");
@@ -275,6 +298,12 @@ public class AddonEnUsLangGen extends LanguageProvider {
 
         add("jei.anvilcraft_tofus_thinking.info.original_conuit","By default, the Star Of The Sea is used to absorb the blue Wither Head of a strange Wither and inject it into an Conduit to obtain it. In its original state, it is difficult to control precisely and is not suitable for direct use as a wand material.");
         add("jei.anvilcraft_tofus_thinking.info.charm_amulet","By default, it is obtained by stamping with six different charms on an anvil");
+
+        add("config.jade.plugin_anvilcraft_tofus_thinking.states", "States");
+        add("commands.anvilcraft_tofus_thinking.state.clear.success.single", "Removed every state from %s");
+        add("commands.anvilcraft_tofus_thinking.state.clear.success.multiple", "Removed every state from %s entities");
+        add("commands.anvilcraft_tofus_thinking.state.clear.failed", "Targets have no states to remove");
+        add("config.jade.plugin_anvilcraft_tofus_thinking.auto_grindstone", "Auto Grindstone");
 
         add("anvilcraft_tofus_thinking.container.steel_barrel", "Steel Barrel");
 

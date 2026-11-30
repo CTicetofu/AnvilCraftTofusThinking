@@ -1,0 +1,154 @@
+{
+	"format_version": "1.9.0",
+	"textures": {
+		"0": "anvilcraft:block/pump",
+		"1": "anvilcraft:block/pipe_end",
+		"2": "minecraft:block/glass",
+		"3": "anvilcraft:block/pipe",
+		"4": "anvilcraft_tofus_thinking:block/nutrient_extractor_off",
+		"particle": "anvilcraft:block/pump"
+	},
+	"elements": [
+		{
+			"from": [5, 8, -3],
+			"to": [10, 13, -2],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 8, -3]},
+			"faces": {
+				"north": {"uv": [0, 0, 10, 10], "texture": "#1"},
+				"east": {"uv": [2, 0, 0, 10], "texture": "#0"},
+				"south": {"uv": [0, 0, 10, 10], "texture": "#1"},
+				"west": {"uv": [0, 0, 2, 10], "texture": "#0"},
+				"up": {"uv": [0, 0, 2, 10], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [2, 0, 0, 10], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"from": [5, 8, 6],
+			"to": [10, 13, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 8, 6]},
+			"faces": {
+				"north": {"uv": [0, 0, 10, 10], "texture": "#1"},
+				"east": {"uv": [16, 0, 6, 10], "texture": "#0"},
+				"south": {"uv": [0, 0, 10, 10], "texture": "#1"},
+				"west": {"uv": [6, 0, 16, 10], "texture": "#0"},
+				"up": {"uv": [6, 0, 16, 10], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [16, 0, 6, 10], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"from": [5.5, 13, 8.2],
+			"to": [7.5, 13.5, 9.2],
+			"rotation": {"angle": -45, "axis": "y", "origin": [7.5, 13, 10.2]},
+			"faces": {
+				"north": {"uv": [4, 12, 0, 13], "texture": "#0"},
+				"east": {"uv": [2, 15, 0, 16], "texture": "#0"},
+				"south": {"uv": [0, 13, 4, 14], "texture": "#0"},
+				"west": {"uv": [0, 12, 2, 13], "texture": "#0"},
+				"up": {"uv": [0, 12, 4, 14], "texture": "#0"}
+			}
+		},
+		{
+			"from": [6.2, 13, 9.5],
+			"to": [7.2, 13.5, 10.5],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8.2, 13, 9.5]},
+			"faces": {
+				"east": {"uv": [2, 15, 0, 16], "texture": "#0"},
+				"south": {"uv": [2, 13, 4, 14], "texture": "#0"},
+				"west": {"uv": [2, 12, 4, 13], "texture": "#0"},
+				"up": {"uv": [2, 12, 4, 14], "texture": "#0"}
+			}
+		},
+		{
+			"from": [5.5, 8.5, -2],
+			"to": [9.5, 12.5, 6],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4.5, 7.5, -2]},
+			"faces": {
+				"east": {"uv": [0, 0, 17, 8], "texture": "#3"},
+				"west": {"uv": [0, 0, 16, 8], "rotation": 180, "texture": "#3"},
+				"up": {"uv": [0, 0, 16, 8], "rotation": 270, "texture": "#3"},
+				"down": {"uv": [0, 0, 16, 8], "rotation": 90, "texture": "#3"}
+			}
+		},
+		{
+			"from": [4, 6.5, 11],
+			"to": [12, 14.5, 19],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4, 6.5, 11]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#2"}
+			}
+		},
+		{
+			"from": [5.5, 1, 6.5],
+			"to": [9.5, 8, 10.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5.5, 1, 6.5]},
+			"faces": {
+				"north": {"uv": [1, 0, 16, 8], "rotation": 270, "texture": "#3"},
+				"east": {"uv": [1, 0, 16, 8], "rotation": 270, "texture": "#3"},
+				"south": {"uv": [0, 0, 16, 8], "rotation": 270, "texture": "#3"},
+				"west": {"uv": [1, 0, 16, 8], "rotation": 270, "texture": "#3"},
+				"up": {"uv": [0, 0, 4, 8], "texture": "#3"}
+			}
+		},
+		{
+			"from": [5, 0, 6],
+			"to": [10, 1, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 0, 6]},
+			"faces": {
+				"north": {"uv": [10, 0, 12, 10], "rotation": 90, "texture": "#1"},
+				"east": {"uv": [10, 0, 12, 10], "rotation": 90, "texture": "#1"},
+				"south": {"uv": [10, 0, 12, 10], "rotation": 90, "texture": "#1"},
+				"west": {"uv": [10, 0, 12, 10], "rotation": 90, "texture": "#1"},
+				"up": {"uv": [0, 0, 10, 10], "texture": "#1"},
+				"down": {"uv": [0, 0, 8, 8], "texture": "#4"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"translation": [0.75, 3.25, 1.25],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"thirdperson_lefthand": {
+			"translation": [0.25, 3.25, 1.25],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_righthand": {
+			"translation": [0, 1, 0]
+		},
+		"firstperson_lefthand": {
+			"translation": [0, 1, 0]
+		},
+		"ground": {
+			"translation": [0, 4.25, 0]
+		},
+		"gui": {
+			"rotation": [-90, -125, -90],
+			"translation": [1.25, -0.25, 0],
+			"scale": [0.7, 0.7, 0.7]
+		},
+		"head": {
+			"translation": [0, 8.25, -0.75],
+			"scale": [1.25, 1.25, 1.25]
+		},
+		"fixed": {
+			"rotation": [0, 90, 0],
+			"scale": [0.8, 0.8, 0.8]
+		},
+		"on_shelf": {
+			"rotation": [90, 0, 0]
+		}
+	},
+	"overrides": [
+	{
+      "model": "anvilcraft_tofus_thinking:item/spray_gun_off",
+      "predicate": {
+        "anvilcraft_tofus_thinking:lack_energy": 1.0
+      }
+    }
+    ]
+}

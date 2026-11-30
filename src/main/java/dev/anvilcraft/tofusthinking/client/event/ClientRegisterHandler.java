@@ -1,6 +1,7 @@
 package dev.anvilcraft.tofusthinking.client.event;
 
 import dev.anvilcraft.tofusthinking.AnvilCraftTofusThinking;
+import dev.anvilcraft.tofusthinking.client.particle.FluidParticle;
 import dev.anvilcraft.tofusthinking.client.renderer.blockentity.MushroomCowInJarRenderer;
 import dev.anvilcraft.tofusthinking.client.renderer.item.*;
 import dev.anvilcraft.tofusthinking.client.renderer.model.GemMissileModel;
@@ -9,6 +10,7 @@ import dev.anvilcraft.tofusthinking.client.hud.ToolProgressHud;
 import dev.anvilcraft.tofusthinking.client.init.AddonModelLayers;
 import dev.anvilcraft.tofusthinking.client.renderer.blockentity.OriginalConduitRenderer;
 import dev.anvilcraft.tofusthinking.client.renderer.blockentity.OverloadGeneratorRenderer;
+import dev.anvilcraft.tofusthinking.init.AddonParticleTypes;
 import dev.anvilcraft.tofusthinking.init.block.AddonBlockEntities;
 import dev.anvilcraft.tofusthinking.init.block.AddonBlocks;
 import dev.anvilcraft.tofusthinking.init.item.AddonItems;
@@ -18,6 +20,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 @EventBusSubscriber(value = Dist.CLIENT)
@@ -47,6 +50,12 @@ public class ClientRegisterHandler {
         event.registerItem(ElectromagneticCrossbowRenderer.ELECTROMAGNETIC_CROSSBOW_EXTENSION, AddonItems.ELECTROMAGNETIC_CROSSBOW.get());
         event.registerItem(MushroomCowInJarItemRenderer.MUSHROOM_COW_IN_JAR_EXTENSION, AddonBlocks.MUSHROOM_COW_IN_JAR.asItem());
         event.registerItem(PotionJarItemRenderer.POTION_JAR_EXTENSION, AddonItems.POTION_JAR);
+        event.registerItem(SprayGunRenderer.SPRAY_GUN_EXTENSION, AddonItems.SPRAY_GUN);
+    }
+
+    @SubscribeEvent
+    public static void registerParticleProviders(RegisterParticleProvidersEvent event){
+        event.registerSpecial(AddonParticleTypes.FLUID.get(), FluidParticle::create);
     }
 
     @SubscribeEvent
@@ -57,6 +66,8 @@ public class ClientRegisterHandler {
         event.register(AddonItems.CONDUIT_STAFF.get(), EnergyBarRenderer.DEFAULT);
         event.register(AddonItems.ORIGINAL_CONDUIT_STAFF.get(), EnergyBarRenderer.DEFAULT);
         event.register(AddonItems.BOOK_OF_ENCHANTMENT.get(), EnergyBarRenderer.DEFAULT);
+        event.register(AddonItems.BOUNCE_BOOTS.get(), EnergyBarRenderer.DEFAULT);
+        event.register(AddonItems.SPRAY_GUN.get(), EnergyBarRenderer.DEFAULT);
     }
 
     @SubscribeEvent

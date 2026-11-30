@@ -4,6 +4,7 @@ import dev.anvilcraft.lib.v2.registrum.util.entry.ItemEntry;
 import dev.anvilcraft.tofusthinking.AnvilCraftTofusThinking;
 import dev.anvilcraft.tofusthinking.data.recipe.AddonItemRecipeLoader;
 import dev.anvilcraft.tofusthinking.item.ExtendItem;
+import dev.anvilcraft.tofusthinking.item.armor.BounceBoots;
 import dev.anvilcraft.tofusthinking.item.curio.AmethystGoldenRing;
 import dev.anvilcraft.tofusthinking.item.curio.CurioBaseItem;
 import dev.anvilcraft.tofusthinking.item.curio.EnderCharm;
@@ -209,6 +210,18 @@ public class AddonItems {
             .properties(properties -> properties.stacksTo(1).rarity(Rarity.RARE))
             .model(DataGenUtil::noExtraModelOrState)
             .recipe(AddonItemRecipeLoader::potionJar)
+            .register();
+
+    public static final ItemEntry<SprayGun> SPRAY_GUN = REGISTRUM.item("spray_gun", SprayGun::new)
+            .properties(properties -> properties.stacksTo(1).rarity(Rarity.RARE))
+            .model(DataGenUtil::noExtraModelOrState)
+            .recipe(AddonItemRecipeLoader::sprayGun)
+            .register();
+
+    public static final ItemEntry<BounceBoots> BOUNCE_BOOTS = REGISTRUM.item("bounce_boots", BounceBoots::new)
+            .tag(ItemTags.FOOT_ARMOR, ItemTags.FOOT_ARMOR_ENCHANTABLE, ItemTags.DURABILITY_ENCHANTABLE)
+            .defaultModel()
+            .recipe(AddonItemRecipeLoader::bounceBoots)
             .register();
 
     public static ItemStack enchant(ItemLike item, HolderLookup.Provider registries, EnchantmentKeyInstance... instances){

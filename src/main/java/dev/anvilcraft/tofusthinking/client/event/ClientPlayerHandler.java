@@ -1,12 +1,17 @@
 package dev.anvilcraft.tofusthinking.client.event;
 
+import dev.anvilcraft.tofusthinking.attachment.magic.MutiJumpManager;
 import dev.anvilcraft.tofusthinking.client.ClientCooldownCache;
 import dev.anvilcraft.tofusthinking.client.ClientUtil;
 import dev.anvilcraft.tofusthinking.client.init.AddonKeyMappings;
+import dev.anvilcraft.tofusthinking.init.AddonAttachments;
 import dev.anvilcraft.tofusthinking.init.item.AddonItemTags;
 import dev.anvilcraft.tofusthinking.item.curio.EnderCharm;
 import dev.anvilcraft.tofusthinking.item.weapon.OriginalConduitStaff;
+import dev.anvilcraft.tofusthinking.network.toServer.MutiJumpPacket;
 import dev.anvilcraft.tofusthinking.network.toServer.OpenEnderCharmPacket;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -38,9 +43,19 @@ public class ClientPlayerHandler {
     }
 
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
+    public static void onClientTick(ClientTickEvent.Pre event) {
         if(AddonKeyMappings.OPEN_ENDER_CHARM.get().consumeClick() && !ClientCooldownCache.isOnCooldown(EnderCharm.SKILL)){
             OpenEnderCharmPacket.sendToServer();
+        }
+        LocalPlayer player = ClientUtil.getClientPlayer();
+        if(player == null){return;}
+        if(Minecraft.getInstance().options.keyJump.consumeClick() && !player.getAbilities().flying && MutiJumpManager.getMaxJumps(player) > 0){
+            MutiJumpPacket.sendToServer();
+            int leftCount = MutiJumpManager.getLeftCount(player);
+            if(!player.onGround() && leftCount > 0){
+                MutiJumpManager.mutiJump(player);
+                player.setData(AddonAttachments.MUTI_JUMP, leftCount - 1);
+            }
         }
     }
 }
