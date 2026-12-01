@@ -1,5 +1,6 @@
 package dev.anvilcraft.tofusthinking.item.tool;
 
+import dev.anvilcraft.tofusthinking.AnvilCraftTofusThinking;
 import dev.anvilcraft.tofusthinking.init.item.AddonComponents;
 import dev.anvilcraft.tofusthinking.item.LeftClickAction;
 import dev.anvilcraft.tofusthinking.item.OnEnderChestInventoryTick;
@@ -217,6 +218,7 @@ public class PotionJarItem extends Item implements OnEnderChestInventoryTick, Le
     }
 
     public static void tryMakeInfinity(ItemStack stack){
+        if(!AnvilCraftTofusThinking.SERVER_CONFIG.itemConfig.canPotionJarInfinity){return;}
         int current = stack.getOrDefault(AddonComponents.PROGRESS, 0);
         if(current >= MAX_PROGRESS){
             PotionContents contents = stack.getOrDefault(DataComponents.POTION_CONTENTS,PotionContents.EMPTY);

@@ -321,7 +321,9 @@ public class OriginalConduitBlockEntity extends BlockEntity implements IHasDispl
         if (!list.isEmpty()) {
             for (Player player : list) {
                 if (pos.closerThan(player.blockPosition(), j) && (huntIgnoreWater || player.isInWaterOrRain())) {
-                    repairPlayerInventory(player);
+                    if(AnvilCraftTofusThinking.SERVER_CONFIG.machinesConfig.originalConduitCanRepairPlayerItem){
+                        repairPlayerInventory(player);
+                    }
                     player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 300, 0, true, true));
                 }
             }
@@ -465,7 +467,7 @@ public class OriginalConduitBlockEntity extends BlockEntity implements IHasDispl
         }
         level.getEntitiesOfClass(LivingEntity.class,new AABB(pos).inflate(2)).forEach(RewindLivingEntityBehavior::executeLivingEntity);
         level.getEntitiesOfClass(LivingEntity.class,new AABB(pos).inflate(9)).forEach(EntityUtil::clearAllEffect);
-        Level.ExplosionInteraction interaction = AnvilCraftTofusThinking.SERVER_CONFIG.originalConduitOverloadTakeDestructiveExplosion ? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.NONE;
+        Level.ExplosionInteraction interaction = AnvilCraftTofusThinking.SERVER_CONFIG.machinesConfig.originalConduitOverloadTakeDestructiveExplosion ? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.NONE;
         level.explode(null,AddonDamageTypes.rewind(level).justDie().withNotBlock(true),ORIGINAL_EXPLOSION_CALCULATOR,pos.getCenter(),10, false,interaction);
     }
 

@@ -130,7 +130,7 @@ public class GemStaff extends LeftSpellItem {
         missile.setDeltaMovement(player.getLookAngle().scale(1F));
         String head = stack.getOrDefault(AddonComponents.HEAD_TYPE,"none");
         String grip = stack.getOrDefault(AddonComponents.GRIP_TYPE,"none");
-        missile.damage = getDamageValue(head);
+        missile.damage = this.getBaseDamage(player, stack);
         missile.setColor(getColorValue(head));
         makeTypeEffect(head,missile);
         if(head.equals(grip)){

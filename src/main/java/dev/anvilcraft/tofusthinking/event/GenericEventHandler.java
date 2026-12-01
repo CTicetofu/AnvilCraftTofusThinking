@@ -1,5 +1,6 @@
 package dev.anvilcraft.tofusthinking.event;
 
+import dev.anvilcraft.tofusthinking.AnvilCraftTofusThinking;
 import dev.anvilcraft.tofusthinking.block.entity.MushroomCowInJarBlockEntity;
 import dev.anvilcraft.tofusthinking.block.entity.SteelBarrelBlockEntity;
 import dev.anvilcraft.tofusthinking.init.block.AddonBlocks;
@@ -53,7 +54,7 @@ public class GenericEventHandler {
     public static void onAnvil(AnvilUpdateEvent event){
         ItemStack left = event.getLeft();
         ItemStack right = event.getRight();
-        if(!left.isEmpty() && right.is(ModItems.MAGNET) && !left.is(ModItems.MAGNET) && !left.has(AddonComponents.MAGNETIC_ATTRACTION)){
+        if(AnvilCraftTofusThinking.SERVER_CONFIG.itemConfig.canMakeMagneticAttraction && !left.isEmpty() && right.is(ModItems.MAGNET) && !left.is(ModItems.MAGNET) && !left.has(AddonComponents.MAGNETIC_ATTRACTION)){
             event.setMaterialCost(1);
             event.setCost(left.getCount());
             ItemStack output = left.copy();

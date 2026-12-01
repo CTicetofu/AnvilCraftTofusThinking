@@ -97,7 +97,7 @@ public class OverloadGeneratorBlockEntity extends BlockEntity implements IPowerP
 
     private void doOverloadDestruct(Level level, BlockPos pos){
         if(this.level == null || this.level.isClientSide){return;}
-        if(!AnvilCraftTofusThinking.SERVER_CONFIG.overloadGeneratorOverloadTakeDestruction){
+        if(!AnvilCraftTofusThinking.SERVER_CONFIG.machinesConfig.overloadGeneratorOverloadTakeDestruction){
             level.destroyBlock(pos,false);
             return;
         }
