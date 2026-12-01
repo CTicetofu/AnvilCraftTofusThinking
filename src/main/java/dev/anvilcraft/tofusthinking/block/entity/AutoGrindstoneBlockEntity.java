@@ -35,7 +35,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jspecify.annotations.NonNull;
 
-public class AutoGrindstoneBlockEntity extends BlockEntity implements Container, IItemHandlerHolder {
+public class AutoGrindstoneBlockEntity extends BlockEntity implements IItemHandlerHolder {
     public AutoGrindstoneBlockEntity(BlockEntityType<? extends AutoGrindstoneBlockEntity> type, BlockPos pos, BlockState blockState) {
         super(type, pos, blockState);
     }
@@ -45,6 +45,7 @@ public class AutoGrindstoneBlockEntity extends BlockEntity implements Container,
 
     private final AutoGrindstoneItemStackHandler handler = new AutoGrindstoneItemStackHandler();
     private final ContainerLevelAccess access = ContainerLevelAccess.NULL;
+    private final AutoGrindstoneContainer container = new AutoGrindstoneContainer(this);
 
     private int totalXp = 0;
 
@@ -61,11 +62,11 @@ public class AutoGrindstoneBlockEntity extends BlockEntity implements Container,
         if(!(this.level instanceof ServerLevel serverLevel)){return;}
         tryConvert();
         if(!this.handler.getStackInSlot(2).isEmpty()){return;}
-        int getXp = CommonHooks.onGrindstoneChange(this.handler.getStackInSlot(0), this.handler.getStackInSlot(1), this, -1);
+        int getXp = CommonHooks.onGrindstoneChange(this.handler.getStackInSlot(0), this.handler.getStackInSlot(1), container, -1);
         if (getXp == Integer.MIN_VALUE){
-            this.setItem(0, this.computeResult(this.handler.getStackInSlot(0), this.handler.getStackInSlot(1)));
+            container.setItem(0, this.computeResult(this.handler.getStackInSlot(0), this.handler.getStackInSlot(1)));
         }
-        if(this.getItem(0).isEmpty()){return;}
+        if(container.getItem(0).isEmpty()){return;}
         GrindstoneEvent.OnTakeItem e = new GrindstoneEvent.OnTakeItem(access, null, this.handler.getStackInSlot(0), this.handler.getStackInSlot(1), this.getExperienceAmount(serverLevel, getXp));
         if(!NeoForge.EVENT_BUS.post(e).isCanceled()){
             serverLevel.levelEvent(1042, this.getBlockPos(), 0);
@@ -239,53 +240,64 @@ public class AutoGrindstoneBlockEntity extends BlockEntity implements Container,
         }
     }
 
-    @Override
-    public int getContainerSize() {
-        return 1;
-    }
+    public static class AutoGrindstoneContainer implements Container{
+        private final AutoGrindstoneBlockEntity blockEntity;
 
-    @Override
-    public boolean isEmpty() {
-        return this.getItem(0).isEmpty();
-    }
-
-    @Override
-    public @NonNull ItemStack getItem(int i) {
-        return handler.getStackInSlot(2);
-    }
-
-    @Override
-    public @NonNull ItemStack removeItem(int i, int amount) {
-        ItemStack stack = this.getItem(0);
-        if(!stack.isEmpty()){
-            setChanged();
-            return stack.split(amount);
+        public AutoGrindstoneContainer(AutoGrindstoneBlockEntity blockEntity) {
+            this.blockEntity = blockEntity;
         }
-        return ItemStack.EMPTY;
-    }
 
-    @Override
-    public @NonNull ItemStack removeItemNoUpdate(int i) {
-        ItemStack stack = this.getItem(0);
-        if(!stack.isEmpty()){
-            setChanged();
-            return stack.split(stack.getCount());
+        @Override
+        public int getContainerSize() {
+            return 1;
         }
-        return ItemStack.EMPTY;
-    }
 
-    @Override
-    public void setItem(int i, @NonNull ItemStack itemStack) {
-        handler.setStackInSlot(2, itemStack);
-    }
+        @Override
+        public boolean isEmpty() {
+            return this.getItem(0).isEmpty();
+        }
 
-    @Override
-    public boolean stillValid(@NonNull Player player) {
-        return false;
-    }
+        @Override
+        public @NonNull ItemStack getItem(int i) {
+            return blockEntity.handler.getStackInSlot(2);
+        }
 
-    @Override
-    public void clearContent() {}
+        @Override
+        public @NonNull ItemStack removeItem(int i, int amount) {
+            ItemStack stack = this.getItem(0);
+            if(!stack.isEmpty()){
+                setChanged();
+                return stack.split(amount);
+            }
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public @NonNull ItemStack removeItemNoUpdate(int i) {
+            ItemStack stack = this.getItem(0);
+            if(!stack.isEmpty()){
+                setChanged();
+                return stack.split(stack.getCount());
+            }
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public void setItem(int i, @NonNull ItemStack itemStack) {
+            blockEntity.handler.setStackInSlot(2, itemStack);
+        }
+
+        @Override
+        public void setChanged() {blockEntity.setChanged();}
+
+        @Override
+        public boolean stillValid(@NonNull Player player) {
+            return false;
+        }
+
+        @Override
+        public void clearContent() {}
+    }
 
     public class AutoGrindstoneItemStackHandler extends ItemStackHandler{
         public AutoGrindstoneItemStackHandler(){super(4);}
