@@ -13,6 +13,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
@@ -59,6 +60,13 @@ public class PotionJarItem extends Item implements OnEnderChestInventoryTick, Le
     }
 
     @Override
+    public void verifyComponentsAfterLoad(@NonNull ItemStack stack) {
+        if(stack.getOrDefault(AddonComponents.PROGRESS, 0) < 0){
+            stack.set(AddonComponents.PROGRESS, MAX_PROGRESS);
+        }
+    }
+
+    @Override
     public void inventoryTick(@NonNull ItemStack stack, @NonNull Level level, @NonNull Entity entity, int slotId, boolean isSelected) {
         if(entity instanceof Player player){onTick(stack, level, player);}
         super.inventoryTick(stack, level, entity, slotId, isSelected);
@@ -66,8 +74,7 @@ public class PotionJarItem extends Item implements OnEnderChestInventoryTick, Le
 
     public static void onTick(ItemStack stack, Level level, Player player){
         if(!level.isClientSide && player.tickCount % 40 == 0 && stack.getOrDefault(AddonComponents.IS_ACTIVE, false)){
-            int current = stack.getOrDefault(AddonComponents.PROGRESS, 0);
-            if(current > 0 && current < SINGLE_CONSUME){return;}
+            if(stack.getOrDefault(AddonComponents.PROGRESS, 0) < SINGLE_CONSUME){return;}
             PotionContents contents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
             boolean add = false;
             for (MobEffectInstance instance : contents.getAllEffects()){
@@ -110,52 +117,30 @@ public class PotionJarItem extends Item implements OnEnderChestInventoryTick, Le
     public @NonNull InteractionResultHolder<ItemStack> use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         int current = stack.getOrDefault(AddonComponents.PROGRESS, 0);
-        if(player.isShiftKeyDown() && stack.getOrDefault(AddonComponents.IS_ACTIVE, false)){
-            if(current >= 0 && current <= MAX_PROGRESS - 250){
-                int count = 0;
-                for(ItemStack itemStack : player.getInventory().items){
-                    int rangeCount = tryFill(stack, itemStack);
-                    count += rangeCount;
-                    if(rangeCount > 0){
-                        itemStack.shrink(rangeCount);
-                    }
-                    int progress = stack.getOrDefault(AddonComponents.PROGRESS, 0);
-                    if(progress > MAX_PROGRESS - 250){break;}
-                }
-                if(count > 0){ItemUtil.giveEnoughItem(player,new ItemStack(Items.GLASS_BOTTLE), count);}
-            }
-            player.getCooldowns().addCooldown(this, 10);
-            return InteractionResultHolder.success(stack);
-        }
-        if(current >= 0 && current < 50){return InteractionResultHolder.fail(stack);}
+        if(current < SINGLE_CONSUME){return InteractionResultHolder.fail(stack);}
         return ItemUtils.startUsingInstantly(level, player, hand);
     }
 
-    public @NonNull ItemStack finishUsingItem(@NonNull ItemStack stack, @NonNull Level level, @NonNull LivingEntity entityLiving) {
-        Player player = entityLiving instanceof Player ? (Player)entityLiving : null;
+    public @NonNull ItemStack finishUsingItem(@NonNull ItemStack stack, @NonNull Level level, @NonNull LivingEntity living) {
+        Player player = living instanceof Player ? (Player)living : null;
         if (player instanceof ServerPlayer) {
             CriteriaTriggers.CONSUME_ITEM.trigger((ServerPlayer)player, stack);
         }
-
+        if(!living.hasInfiniteMaterials() && !tryConsume(stack)){return stack;}
         if (!level.isClientSide) {
             PotionContents potioncontents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
             potioncontents.forEachEffect((instance) -> {
                 if (instance.getEffect().value().isInstantenous()) {
-                    instance.getEffect().value().applyInstantenousEffect(player, player, entityLiving, instance.getAmplifier(), 1.0F);
+                    instance.getEffect().value().applyInstantenousEffect(player, player, living, instance.getAmplifier(), 1.0F);
                 } else {
-                    entityLiving.addEffect(instance);
+                    living.addEffect(instance);
                 }
             });
         }
 
-        if (player != null) {
-            player.awardStat(Stats.ITEM_USED.get(this));
-            if(!player.hasInfiniteMaterials()){
-                tryConsume(stack);
-            }
-        }
+        if (player != null) {player.awardStat(Stats.ITEM_USED.get(this));}
 
-        entityLiving.gameEvent(GameEvent.DRINK);
+        living.gameEvent(GameEvent.DRINK);
         return stack;
     }
 
@@ -178,10 +163,10 @@ public class PotionJarItem extends Item implements OnEnderChestInventoryTick, Le
             potioncontents.addPotionTooltip(tooltips::add, 1.0F, context.tickRate());
         }
         int current = stack.getOrDefault(AddonComponents.PROGRESS, 0);
-        if(current < 0){
-            tooltips.add(Component.literal("∞ MB").withStyle(ChatFormatting.GRAY));
-        } else {
-            tooltips.add(Component.literal(String.format("%d MB / %d MB", current, MAX_PROGRESS)).withStyle(ChatFormatting.GRAY));
+        tooltips.add(Component.literal(String.format("%d MB / %d MB", current, MAX_PROGRESS)).withStyle(ChatFormatting.GRAY));
+
+        if(stack.getOrDefault(AddonComponents.IS_INFINITY, false)){
+            tooltips.add(Component.translatable("tooltip.anvilcraft_tofus_thinking.potion_jar_not_consume").withStyle(ChatFormatting.GREEN));
         }
 
         boolean active = stack.getOrDefault(AddonComponents.IS_ACTIVE, false);
@@ -190,8 +175,15 @@ public class PotionJarItem extends Item implements OnEnderChestInventoryTick, Le
         if(Screen.hasShiftDown()){
             tooltips.add(Component.translatable("tooltip.anvilcraft_tofus_thinking.potion_jar1").withStyle(ChatFormatting.GRAY));
             tooltips.add(Component.translatable("tooltip.anvilcraft_tofus_thinking.potion_jar2", Component.literal(SINGLE_CONSUME + "MB").withStyle(ChatFormatting.YELLOW)).withStyle(ChatFormatting.GRAY));
-            tooltips.add(Component.translatable("tooltip.anvilcraft_tofus_thinking.potion_jar3").withStyle(ChatFormatting.GRAY));
-            tooltips.add(Component.translatable("tooltip.anvilcraft_tofus_thinking.potion_jar4").withStyle(ChatFormatting.GRAY));
+            boolean canInfinity = AnvilCraftTofusThinking.SERVER_CONFIG.itemConfig.canPotionJarInfinity;
+            MutableComponent infinity1 = Component.translatable("tooltip.anvilcraft_tofus_thinking.potion_jar3").withStyle(ChatFormatting.GRAY);
+            MutableComponent infinity2 = Component.translatable("tooltip.anvilcraft_tofus_thinking.potion_jar4").withStyle(ChatFormatting.GRAY);
+            if(!canInfinity){
+                infinity1.withStyle(ChatFormatting.UNDERLINE);
+                infinity2.withStyle(ChatFormatting.UNDERLINE);
+            }
+            tooltips.add(infinity1);
+            tooltips.add(infinity2);
         } else {
             tooltips.add(TooltipUtil.HOLD_SHIFT_FOR_MORE.copy());
         }
@@ -226,20 +218,23 @@ public class PotionJarItem extends Item implements OnEnderChestInventoryTick, Le
                 Potion potion = potionHolder.value();
                 int size = potion.getEffects().size();
                 if(size == 1 && !potion.hasInstantEffects() && potion.getEffects().getFirst().duration >= 30 * 20){
-                    stack.set(AddonComponents.PROGRESS,-1);
+                    stack.set(AddonComponents.IS_INFINITY, true);
                 }
             });
         }
     }
 
-    public static void tryConsume(ItemStack stack){
+    public static boolean tryConsume(ItemStack stack){
+        if(stack.has(AddonComponents.IS_INFINITY)){return true;}
         int current = stack.getOrDefault(AddonComponents.PROGRESS, 0);
         if(current >= SINGLE_CONSUME){
             stack.set(AddonComponents.PROGRESS, current - SINGLE_CONSUME);
             if(stack.getOrDefault(AddonComponents.PROGRESS, 0) <= 0){
                 stack.remove(DataComponents.POTION_CONTENTS);
             }
+            return true;
         }
+        return false;
     }
 
     @Override

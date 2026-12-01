@@ -228,6 +228,7 @@
   "tooltip.anvilcraft_tofus_thinking.potion_jar2": "Each consumption consumes %s",
   "tooltip.anvilcraft_tofus_thinking.potion_jar3": "When the filling exceeds the maximum capacity",
   "tooltip.anvilcraft_tofus_thinking.potion_jar4": "No longer consume for brewing single-effect potions that last for more than 30 seconds",
+  "tooltip.anvilcraft_tofus_thinking.potion_jar_not_consume": "Not Consume When Drink",
   "tooltip.anvilcraft_tofus_thinking.progress": "Progress: %s %%",
   "tooltip.anvilcraft_tofus_thinking.right_switch_in_inventory": "Right-click in the GUI to toggle whether it is in %s",
   "tooltip.anvilcraft_tofus_thinking.smart_power_converter": " Adjustable Power converter, with a maximum of %s kW",

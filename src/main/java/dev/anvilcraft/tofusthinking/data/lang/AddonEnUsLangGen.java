@@ -207,6 +207,7 @@ public class AddonEnUsLangGen extends LanguageProvider {
         add("tooltip.anvilcraft_tofus_thinking.potion_jar2", "Each consumption consumes %s");
         add("tooltip.anvilcraft_tofus_thinking.potion_jar3", "When the filling exceeds the maximum capacity");
         add("tooltip.anvilcraft_tofus_thinking.potion_jar4", "No longer consume for brewing single-effect potions that last for more than 30 seconds");
+        add("tooltip.anvilcraft_tofus_thinking.potion_jar_not_consume", "Not Consume When Drink");
 
         add("tooltip.anvilcraft_tofus_thinking.spray_gun", "In the GUI interface, fluid containers can be taken out or placed in");
         add("tooltip.anvilcraft_tofus_thinking.spray_gun_consume", "Shot consume %s");

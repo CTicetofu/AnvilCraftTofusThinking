@@ -1,6 +1,5 @@
 package dev.anvilcraft.tofusthinking.client.event;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import dev.anvilcraft.tofusthinking.attachment.magic.MutiJumpManager;
 import dev.anvilcraft.tofusthinking.client.ClientCooldownCache;
 import dev.anvilcraft.tofusthinking.client.ClientUtil;
@@ -18,10 +17,8 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
-import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(Dist.CLIENT)
 public class ClientPlayerHandler {
@@ -43,19 +40,14 @@ public class ClientPlayerHandler {
             }
         }
     }
-    @SubscribeEvent
-    public static void onKeyInput(InputEvent.Key event) {
-        if (event.getAction() != GLFW.GLFW_PRESS) {return;}
 
-        if (AddonKeyMappings.OPEN_ENDER_CHARM.get().isActiveAndMatches(InputConstants.getKey(event.getKey(), event.getScanCode()))){
-            LocalPlayer player = ClientUtil.getClientPlayer();
-            if(player != null){EnderCharm.wantOpen(player);}
-        }
-    }
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Pre event) {
         LocalPlayer player = ClientUtil.getClientPlayer();
         if(player == null){return;}
+        if(AddonKeyMappings.OPEN_ENDER_CHARM.get().consumeClick()){
+            EnderCharm.wantOpen(player);
+        }
         if(Minecraft.getInstance().options.keyJump.consumeClick() && !player.getAbilities().flying && MutiJumpManager.getMaxJumps(player) > 0){
             MutiJumpPacket.sendToServer();
             int leftCount = MutiJumpManager.getLeftCount(player);

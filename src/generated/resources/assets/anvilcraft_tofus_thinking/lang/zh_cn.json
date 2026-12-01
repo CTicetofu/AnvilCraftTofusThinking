@@ -226,6 +226,7 @@
   "tooltip.anvilcraft_tofus_thinking.potion_jar2": "每次饮用消耗 %s",
   "tooltip.anvilcraft_tofus_thinking.potion_jar3": "灌注当超过最大容量时",
   "tooltip.anvilcraft_tofus_thinking.potion_jar4": "对于超过30s的可酿造的单一效果药水不再消耗",
+  "tooltip.anvilcraft_tofus_thinking.potion_jar_not_consume": "饮用时不消耗",
   "tooltip.anvilcraft_tofus_thinking.progress": "进度: %s %%",
   "tooltip.anvilcraft_tofus_thinking.right_switch_in_inventory": "在GUI界面右键以改变是否为 %s",
   "tooltip.anvilcraft_tofus_thinking.smart_power_converter": "可更改功率的能量转换器，最大为 %s kW",

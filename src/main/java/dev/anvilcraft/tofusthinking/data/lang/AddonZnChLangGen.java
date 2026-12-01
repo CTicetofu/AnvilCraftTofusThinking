@@ -203,6 +203,7 @@ public class AddonZnChLangGen extends LanguageProvider {
         add("tooltip.anvilcraft_tofus_thinking.potion_jar2", "每次饮用消耗 %s");
         add("tooltip.anvilcraft_tofus_thinking.potion_jar3", "灌注当超过最大容量时");
         add("tooltip.anvilcraft_tofus_thinking.potion_jar4", "对于超过30s的可酿造的单一效果药水不再消耗");
+        add("tooltip.anvilcraft_tofus_thinking.potion_jar_not_consume", "饮用时不消耗");
 
         add("screen.anvilcraft_tofus_thinking.tooltip.crate.break_requires_shift", "这个钢桶装了太多物品，按住 Shift 破坏！");
 

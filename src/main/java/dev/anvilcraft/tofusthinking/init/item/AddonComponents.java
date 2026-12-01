@@ -44,8 +44,8 @@ public class AddonComponents {
             "auto_hunt",
             it -> it.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL)
     );
-    public static final DataComponentType<Boolean> HAS_USED = register(
-            "has_used",
+    public static final DataComponentType<Boolean> IS_INFINITY = register(
+            "is_infinity",
             it -> it.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL)
     );
     public static final DataComponentType<Boolean> IS_ACTIVE = register(
