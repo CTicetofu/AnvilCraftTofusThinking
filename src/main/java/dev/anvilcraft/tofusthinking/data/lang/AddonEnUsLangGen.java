@@ -52,6 +52,10 @@ public class AddonEnUsLangGen extends LanguageProvider {
         add(AddonItems.POTION_JAR.asItem(),"Potion Jar");
         add(AddonItems.BOUNCE_BOOTS.asItem(),"Bounce Boots");
         add(AddonItems.SPRAY_GUN.asItem(),"Spray Gun");
+        add(AddonItems.CONCRETE_HELMET.asItem(),"Concrete Helmet");
+        add(AddonItems.CONCRETE_CHESTPLATE.asItem(),"Concrete Chestplate");
+        add(AddonItems.CONCRETE_LEGGINGS.asItem(),"Concrete Leggings");
+        add(AddonItems.CONCRETE_BOOTS.asItem(),"Concrete Boots");
     }
     private void blockName(){
         add(AddonBlocks.STABLE_PRISMARINE_BRICKS.get(),"Stable Prismarine Bricks");
@@ -214,10 +218,13 @@ public class AddonEnUsLangGen extends LanguageProvider {
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_water", "Extinguish the target's flames, causing damage if the target is sensitive to water");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_lava", "Ignites the target and deals Lava damage");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_milk", "Eliminate all effects on the target that can be removed by milk");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_snow", "Freeze the target and deals Freezing damage");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_potion", "Cause the potion effect");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_oil", "Causes oiling and doubles the received fire-like damage");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_honey", "Stacking creates vitality, doubling the healing effect");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_gem", "Stacking creates crystallization, doubling the healing effect");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_cement", "Stacking creates solidify, which is then encapsulated by concrete");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_enchantment", "Absorb or enchant the target");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_none", "No Effect...");
 
         add("tooltip.anvilcraft_tofus_thinking.and_more","has %s more at least");
@@ -267,6 +274,7 @@ public class AddonEnUsLangGen extends LanguageProvider {
         add(AddonStates.OIL.getDescriptionId(),"Oil");
         add(AddonStates.VITALITY.getDescriptionId(),"Vitality");
         add(AddonStates.CRYSTALLIZATION.getDescriptionId(),"Crystallization");
+        add(AddonStates.SOLIDIFY.getDescriptionId(),"Solidify");
 
         add("death.attack.tofusThinking.rewind","%s has never been born");
         add("death.attack.tofusThinking.rewind_attack","%s has not been proven to exist by %s");

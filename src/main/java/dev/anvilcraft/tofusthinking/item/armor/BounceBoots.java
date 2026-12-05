@@ -4,6 +4,7 @@ import dev.anvilcraft.tofusthinking.AnvilCraftTofusThinking;
 import dev.anvilcraft.tofusthinking.init.item.AddonComponents;
 import dev.anvilcraft.tofusthinking.util.TooltipUtil;
 import dev.dubhe.anvilcraft.api.item.ICapacitorChargeable;
+import dev.dubhe.anvilcraft.init.item.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
@@ -53,13 +54,18 @@ public class BounceBoots extends ArmorItem implements ICapacitorChargeable {
     }
 
     @Override
+    public boolean isValidRepairItem(@NonNull ItemStack toRepair, @NonNull ItemStack repair) {
+        return toRepair.is(ModItems.HARDENED_RESIN);
+    }
+
+    @Override
     public @NotNull ItemAttributeModifiers getDefaultAttributeModifiers(@NotNull ItemStack stack) {
         ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
         ResourceLocation resourcelocation = ResourceLocation.withDefaultNamespace("armor." + type.getName());
         builder.add(Attributes.ARMOR,new AttributeModifier(resourcelocation,3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET);
         builder.add(Attributes.ARMOR_TOUGHNESS,new AttributeModifier(resourcelocation,1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET);
         if(stack.getOrDefault(AddonComponents.IS_ACTIVE, false)){
-            builder.add(Attributes.JUMP_STRENGTH,new AttributeModifier(JUMP,0.4, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.FEET);
+            builder.add(Attributes.JUMP_STRENGTH,new AttributeModifier(JUMP,0.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.FEET);
             builder.add(Attributes.GRAVITY,new AttributeModifier(JUMP,0.6, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.FEET);
         }
         return builder.build();

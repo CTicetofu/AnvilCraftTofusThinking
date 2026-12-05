@@ -18,6 +18,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
@@ -51,6 +52,21 @@ public class ClientRegisterHandler {
         event.registerItem(MushroomCowInJarItemRenderer.MUSHROOM_COW_IN_JAR_EXTENSION, AddonBlocks.MUSHROOM_COW_IN_JAR.asItem());
         event.registerItem(PotionJarItemRenderer.POTION_JAR_EXTENSION, AddonItems.POTION_JAR);
         event.registerItem(SprayGunRenderer.SPRAY_GUN_EXTENSION, AddonItems.SPRAY_GUN);
+        event.registerItem(ConcreteArmorItemExtension.INSTANCE, AddonItems.CONCRETE_HELMET);
+        event.registerItem(ConcreteArmorItemExtension.INSTANCE, AddonItems.CONCRETE_CHESTPLATE);
+        event.registerItem(ConcreteArmorItemExtension.INSTANCE, AddonItems.CONCRETE_LEGGINGS);
+        event.registerItem(ConcreteArmorItemExtension.INSTANCE, AddonItems.CONCRETE_BOOTS);
+    }
+
+    @SubscribeEvent
+    public static void registerItemColors(RegisterColorHandlersEvent.Item event){
+        event.register(
+                (stack, tintIndex) -> tintIndex == 0 ? ConcreteArmorItemExtension.INSTANCE.getDefaultDyeColor(stack) : -1,
+                AddonItems.CONCRETE_HELMET.get(),
+                AddonItems.CONCRETE_CHESTPLATE.get(),
+                AddonItems.CONCRETE_LEGGINGS.get(),
+                AddonItems.CONCRETE_BOOTS.get()
+        );
     }
 
     @SubscribeEvent

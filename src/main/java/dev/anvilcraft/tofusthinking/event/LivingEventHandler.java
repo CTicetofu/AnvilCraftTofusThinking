@@ -68,7 +68,7 @@ public class LivingEventHandler {
         StateInstance vitality = StateManager.getState(entity, AddonStates.VITALITY.id());
         if(vitality != null){
             if(vitality.getDuration() > 60 * 20){
-                StateManager.addState(entity, new StateInstance(AddonStates.VITALITY, vitality.getAmplifier(), 80 * 20, vitality.isVisible()));
+                StateManager.addState(entity, new StateInstance(AddonStates.VITALITY, vitality.getAmplifier(), 100 * 20, vitality.isVisible()));
             }
             event.setAmount(event.getAmount() * 2);
         }

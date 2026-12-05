@@ -49,6 +49,10 @@ public class AddonZnChLangGen extends LanguageProvider {
         add(AddonItems.POTION_JAR.asItem(),"药水罐");
         add(AddonItems.BOUNCE_BOOTS.asItem(),"弹跳靴");
         add(AddonItems.SPRAY_GUN.asItem(),"喷枪");
+        add(AddonItems.CONCRETE_HELMET.asItem(),"混凝土头盔");
+        add(AddonItems.CONCRETE_CHESTPLATE.asItem(),"混凝土胸甲");
+        add(AddonItems.CONCRETE_LEGGINGS.asItem(),"混凝土护腿");
+        add(AddonItems.CONCRETE_BOOTS.asItem(),"混凝土靴子");
     }
     private void blockName(){
         add(AddonBlocks.STABLE_PRISMARINE_BRICKS.get(),"坚固海晶石砖");
@@ -215,10 +219,13 @@ public class AddonZnChLangGen extends LanguageProvider {
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_water", "熄灭目标火焰，如果目标对水过敏则造成伤害");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_lava", "点燃目标，并造成熔岩伤害");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_milk", "清除目标所有可被牛奶清除的效果");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_snow", "造成冰冻伤害并冻结目标");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_potion", "造成对应药水效果");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_oil", "造成涂油，翻倍受到的类火焰伤害");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_honey", "叠加造成活力，翻倍治疗效果");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_gem", "叠加造成晶化");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_cement", "叠加造成固化，使其被混凝土包裹");
+        add("tooltip.anvilcraft_tofus_thinking.fluid_effect_enchantment", "吸收或者赋予目标附魔");
         add("tooltip.anvilcraft_tofus_thinking.fluid_effect_none", "没有效果...");
 
         add("tooltip.anvilcraft_tofus_thinking.and_more","至少还有 %s 种");
@@ -262,6 +269,7 @@ public class AddonZnChLangGen extends LanguageProvider {
         add(AddonStates.OIL.getDescriptionId(),"涂油");
         add(AddonStates.VITALITY.getDescriptionId(),"活力");
         add(AddonStates.CRYSTALLIZATION.getDescriptionId(),"晶化");
+        add(AddonStates.SOLIDIFY.getDescriptionId(),"固化");
 
         add("death.attack.tofusThinking.rewind","%s 从未诞生过");
         add("death.attack.tofusThinking.rewind_attack","%s 未能被 %s 证明存在");

@@ -1,5 +1,9 @@
 {
   "values": [
-    "anvilcraft_tofus_thinking:bounce_boots"
+    "anvilcraft_tofus_thinking:bounce_boots",
+    "anvilcraft_tofus_thinking:concrete_helmet",
+    "anvilcraft_tofus_thinking:concrete_chestplate",
+    "anvilcraft_tofus_thinking:concrete_leggings",
+    "anvilcraft_tofus_thinking:concrete_boots"
   ]
 }

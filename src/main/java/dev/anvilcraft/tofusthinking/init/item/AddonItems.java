@@ -5,6 +5,7 @@ import dev.anvilcraft.tofusthinking.AnvilCraftTofusThinking;
 import dev.anvilcraft.tofusthinking.data.recipe.AddonItemRecipeLoader;
 import dev.anvilcraft.tofusthinking.item.ExtendItem;
 import dev.anvilcraft.tofusthinking.item.armor.BounceBoots;
+import dev.anvilcraft.tofusthinking.item.armor.ConcreteArmor;
 import dev.anvilcraft.tofusthinking.item.curio.AmethystGoldenRing;
 import dev.anvilcraft.tofusthinking.item.curio.CurioBaseItem;
 import dev.anvilcraft.tofusthinking.item.curio.EnderCharm;
@@ -27,6 +28,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.ItemLike;
@@ -222,6 +224,26 @@ public class AddonItems {
             .tag(ItemTags.FOOT_ARMOR, ItemTags.FOOT_ARMOR_ENCHANTABLE, ItemTags.DURABILITY_ENCHANTABLE)
             .defaultModel()
             .recipe(AddonItemRecipeLoader::bounceBoots)
+            .register();
+
+    public static final ItemEntry<ConcreteArmor> CONCRETE_HELMET = REGISTRUM.item("concrete_helmet", properties -> new ConcreteArmor(properties, ArmorItem.Type.HELMET))
+            .tag(ItemTags.HEAD_ARMOR, ItemTags.HEAD_ARMOR_ENCHANTABLE, ItemTags.DURABILITY_ENCHANTABLE)
+            .defaultModel()
+            .register();
+
+    public static final ItemEntry<ConcreteArmor> CONCRETE_CHESTPLATE = REGISTRUM.item("concrete_chestplate", properties -> new ConcreteArmor(properties, ArmorItem.Type.CHESTPLATE))
+            .tag(ItemTags.CHEST_ARMOR, ItemTags.CHEST_ARMOR_ENCHANTABLE, ItemTags.DURABILITY_ENCHANTABLE)
+            .defaultModel()
+            .register();
+
+    public static final ItemEntry<ConcreteArmor> CONCRETE_LEGGINGS = REGISTRUM.item("concrete_leggings", properties -> new ConcreteArmor(properties, ArmorItem.Type.LEGGINGS))
+            .tag(ItemTags.LEG_ARMOR, ItemTags.LEG_ARMOR, ItemTags.DURABILITY_ENCHANTABLE)
+            .defaultModel()
+            .register();
+
+    public static final ItemEntry<ConcreteArmor> CONCRETE_BOOTS = REGISTRUM.item("concrete_boots", properties -> new ConcreteArmor(properties, ArmorItem.Type.BOOTS))
+            .tag(ItemTags.FOOT_ARMOR, ItemTags.FOOT_ARMOR_ENCHANTABLE, ItemTags.DURABILITY_ENCHANTABLE)
+            .defaultModel()
             .register();
 
     public static ItemStack enchant(ItemLike item, HolderLookup.Provider registries, EnchantmentKeyInstance... instances){

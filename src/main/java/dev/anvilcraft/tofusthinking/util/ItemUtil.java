@@ -1,11 +1,16 @@
 package dev.anvilcraft.tofusthinking.util;
 
 import dev.anvilcraft.tofusthinking.init.item.AddonComponents;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import java.util.Optional;
 
@@ -64,6 +69,25 @@ public class ItemUtil {
         if(energy < maxEnergy){
             stack.set(AddonComponents.STORED_ENERGY,Math.min(maxEnergy,energy + amount));
         }
+    }
+
+    public static boolean tryEnchant(ItemStack item, Holder<Enchantment> holder, int level){
+        if(item.isEmpty() || !item.supportsEnchantment(holder)){return false;}
+        ItemEnchantments rightEnchantments = EnchantmentHelper.getEnchantmentsForCrafting(item);
+        int currentLevel = rightEnchantments.getLevel(holder);
+        if(currentLevel >= level && currentLevel >= holder.value().getMaxLevel()){return false;}
+        boolean canEnchant = true;
+        for (Object2IntMap.Entry<Holder<Enchantment>> entry : rightEnchantments.entrySet()) {
+            if(!entry.getKey().equals(holder) && !Enchantment.areCompatible(entry.getKey(), holder)){
+                canEnchant = false;
+                break;
+            }
+        }
+        if(canEnchant){
+            if(currentLevel == level){level++;}
+            item.enchant(holder, level);
+        }
+        return canEnchant;
     }
 
 }
