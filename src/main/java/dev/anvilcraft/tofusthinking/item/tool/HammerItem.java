@@ -89,7 +89,7 @@ public class HammerItem extends TieredItem {
         float addDamage = 0;
         if(target instanceof LivingEntity living && damageSource.getDirectEntity() instanceof Player player){
             float armor = living.getArmorValue() * 0.5F;
-            armor = armor < damage * 0.75F ? armor : armor * 0.2F + 0.8F * damage * 0.75F;
+            armor = armor < damage * 0.5F ? armor : armor * 0.2F + 0.8F * damage * 0.5F;
             addDamage += armor * player.getAttackStrengthScale(0.5F);
         }
         if(target.getType().is(EntityTypeTags.UNDEAD)){

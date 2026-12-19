@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "anvilcraft_tofus_thinking:mob_amber_block"
+        "recipe": "anvilcraft_tofus_thinking:rewind/mob_amber_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "anvilcraft_tofus_thinking:mob_amber_block"
+      "anvilcraft_tofus_thinking:rewind/mob_amber_block"
     ]
   }
 }

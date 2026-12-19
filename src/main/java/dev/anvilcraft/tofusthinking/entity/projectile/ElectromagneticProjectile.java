@@ -179,6 +179,11 @@ public class ElectromagneticProjectile extends AbstractHitProjectile{
         }
     }
 
+    @Override
+    protected boolean canHitEntity(@NotNull Entity target) {
+        return target.isAttackable() && super.canHitEntity(target);
+    }
+
     protected void doKnockback(LivingEntity entity, DamageSource damageSource) {
         float knock = 0;
         if (this.weapon != null) {
