@@ -80,7 +80,7 @@ public class PotionJarItem extends Item implements OnEnderChestInventoryTick, Le
             for (MobEffectInstance instance : contents.getAllEffects()){
                 if (!instance.getEffect().value().isInstantenous() && instance.duration > 20 * 30) {
                     MobEffectInstance effect = player.getEffect(instance.getEffect());
-                    if(effect == null || (effect.duration <= 20 * 20 && instance.duration < effect.duration / 10)){
+                    if(effect == null || (effect.duration <= 20 * 20 && effect.duration < instance.duration / 10)){
                         add = player.addEffect(new MobEffectInstance(instance)) || add;
                     }
                 }
