@@ -120,13 +120,14 @@ public class TofuAnvilMenu extends AnvilMenu {
                         Enchantment enchantment = holder.value();
                         int leftEnchantmentLevel = itemenchantments$mutable.getLevel(holder);
                         int willEnchantmentLevel = getWillEnchantmentLevel(entry, leftEnchantmentLevel, enchantment);
-                        if(willEnchantmentLevel == leftEnchantmentLevel){continue;}
+                        if (willEnchantmentLevel == leftEnchantmentLevel) { continue; }
+
                         boolean isItemCanEnchantThis = itemstack.supportsEnchantment(holder);
                         if (this.player.getAbilities().instabuild) {
                             isItemCanEnchantThis = true;
                         }
 
-                        if(!ignoreConflict){
+                        if (!ignoreConflict) {
                             for (Holder<Enchantment> holder1 : itemenchantments$mutable.keySet()) {
                                 if (!holder1.equals(holder) && !Enchantment.areCompatible(holder, holder1)) {
                                     isItemCanEnchantThis = false;
@@ -135,13 +136,17 @@ public class TofuAnvilMenu extends AnvilMenu {
                         }
 
                         if (!isItemCanEnchantThis) {
-                            cantEnchantThis = true;
-                        } else {
-                            itemenchantments$mutable.set(holder, willEnchantmentLevel);
-                            resultCost += (willEnchantmentLevel - leftEnchantmentLevel);
-                            if (itemstack.getCount() > 1) {
-                                resultCost = Integer.MAX_VALUE / 2;
+                            if (ignoreConflict) {
+                                continue;
                             }
+                            cantEnchantThis = true;
+                            continue;
+                        }
+
+                        itemenchantments$mutable.set(holder, willEnchantmentLevel);
+                        resultCost += (willEnchantmentLevel - leftEnchantmentLevel);
+                        if (itemstack.getCount() > 1) {
+                            resultCost = Integer.MAX_VALUE / 2;
                         }
                     }
 
